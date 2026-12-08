@@ -1,0 +1,41 @@
+name: Chore / Spike
+description: Technical debt, tooling, refactor, or timeboxed research spike
+title: "[Chore]: "
+labels:
+  - "type:chore"
+  - "status:backlog"
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: "If selecting Spike, replace the `type:chore` label with `type:spike`."
+      options:
+        - Chore
+        - Spike (timeboxed research)
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What maintenance outcome or research question this issue addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: scope_timebox
+    attributes:
+      label: Scope / Timebox
+      description: Boundaries of the work, or strict timebox (e.g., 2 hours / 1 day) for spikes.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables & Exit Criteria
+      description: Concrete outputs proving this chore or spike is complete.
+      value: |
+        - [ ] Deliverable / decision documented
+        - [ ] Verification completed
+    validations:
+      required: true

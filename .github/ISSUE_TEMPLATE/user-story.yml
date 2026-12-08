@@ -1,0 +1,42 @@
+name: User Story
+description: New feature or user-facing capability
+title: "[Story]: "
+labels:
+  - "type:story"
+  - "status:backlog"
+body:
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User Story
+      description: Describe who wants this capability and why it matters.
+      placeholder: "As a [role], I want [capability], so that [benefit]."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete, testable conditions required for this story to be Done.
+      value: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Implementation Tasks
+      description: Optional breakdown of engineering steps.
+      placeholder: |
+        - [ ] Task 1
+        - [ ] Task 2
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes & Dependencies
+      description: Related issues, constraints, or links.
+    validations:
+      required: false

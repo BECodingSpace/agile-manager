@@ -1,0 +1,50 @@
+name: Production Incident / Hotfix
+description: Stage 5 production outage, regression, or urgent hotfix
+title: "[Incident]: "
+labels:
+  - "type:bug"
+  - "stage:maintenance"
+  - "priority:P0"
+  - "status:backlog"
+body:
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact & Severity
+      description: What functionality is degraded or down, and who is affected?
+    validations:
+      required: true
+  - type: input
+    id: affected_release
+    attributes:
+      label: Affected Release
+      description: Deployed version tag or commit exhibiting the incident.
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: repro_evidence
+    attributes:
+      label: Reproduction & Logs / Evidence
+      description: Steps to reproduce, error messages, or diagnostic observations.
+    validations:
+      required: true
+  - type: textarea
+    id: fix_criteria
+    attributes:
+      label: Hotfix Exit Criteria
+      description: Verification required before closing the incident and recording a patch release.
+      value: |
+        - [ ] Root cause fixed and verified
+        - [ ] Regression test or verification check added and passing
+        - [ ] Patch release (`vX.Y.Z+1`) shipped and smoke-tested
+        - [ ] Incident summary logged in `lifecycle/maintenance.md`
+    validations:
+      required: true
+  - type: textarea
+    id: followup
+    attributes:
+      label: Follow-Up Prevention
+      description: Optional preventive tasks or technical debt issues to file after recovery.
+    validations:
+      required: false

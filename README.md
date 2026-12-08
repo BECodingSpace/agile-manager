@@ -1,0 +1,72 @@
+# Solo Agile Lifecycle & Scrum Project Workspace
+
+A lightweight, GitHub-native workspace supporting both the **6-stage Classic Agile Development Lifecycle** (**Concept → Inception → Iteration → Release → Maintenance → Retirement**) and **Classic Solo Scrum** (**Stage 3: Iteration**) powered by GitHub Issues, Milestones, Labels, and Releases.
+
+## Architecture
+
+- **GitHub Issues + Milestones + Labels + Releases** (single source of truth for backlog, user stories, spikes, bugs, incidents, sprints, and releases)
+  - `.github/ISSUE_TEMPLATE/` — Structured forms for User Stories, Bugs, Chores/Spikes, Stage 4 Release Checklists, and Stage 5 Production Incidents (plus blank issues for Inbox capture)
+  - `.github/PULL_REQUEST_TEMPLATE.md` — PR checklist aligned with the Definition of Done
+  - `scripts/gh-scrum-setup.sh` — Idempotent label bootstrapper (`status:*`, `priority:*`, `type:*`, `pts:*`, `stage:*`, `blocked`, `carryover` — 26 labels)
+- **`lifecycle/`** (macro stage tracker & just-in-time non-backlog deliverables)
+  - `lifecycle/status.md` — Active lifecycle stage, target release, stage-gate exit checklists, and transition log
+  - `lifecycle/adrs/` — Lightweight Architecture Decision Records (`0000-adr-template.md`)
+  - `lifecycle/releases/` — Stage 4 release readiness and rollback records (`vX.Y.Z.md`, *created just-in-time from `.agents/skills/agile-release/resources/` when Stage 4 starts*)
+  - `lifecycle/concept.md` — Stage 1 vision, value hypothesis, non-goals, success metrics, and Go/No-Go gate (*created just-in-time from `.agents/skills/agile-concept/resources/` when Stage 1 starts*)
+  - `lifecycle/inception.md` — Stage 2 architecture sketch, tech stack, readiness checklist, and MVP roadmap (*created just-in-time from `.agents/skills/agile-inception/resources/` when Stage 2 starts*)
+  - `lifecycle/maintenance.md` — Stage 5 ops runbook, monitoring, rollback steps, and incident summary (*created just-in-time from `.agents/skills/agile-maintenance/resources/` when Stage 4/5 starts*)
+  - `lifecycle/retirement.md` — Stage 6 end-of-life timeline, migration/teardown checklists, and post-mortem (*created just-in-time from `.agents/skills/agile-retirement/resources/` when Stage 6 starts*)
+- **`scrum/`** (Stage 3 Iteration records)
+  - `scrum/config.md` — Working agreements, sprint length, WIP limit, label taxonomy, DoR, and DoD
+  - `scrum/velocity.md` — Historical sprint velocity and rolling 3-sprint average
+  - `scrum/checkins/` — Daily check-in logs per sprint (`sprint-NNN.md`)
+  - `scrum/retros/` — Sprint retrospective notes (`sprint-NNN-retro.md`)
+- **Antigravity AI Agile PM**
+  - `AGENTS.md` — Always-on Solo Agile Lifecycle & Scrum Master/PO guardrails
+  - `.agents/skills/` — 10 workflow skills covering all 6 lifecycle stages and all 4 Scrum ceremonies
+
+## One-Time GitHub Setup
+
+1. Commit the initial workspace files:
+   ```bash
+   git add .
+   git commit -m "scrum: initialize Agile Lifecycle and Solo Scrum workspace"
+   ```
+2. Create or connect a GitHub repository and push `main`:
+   ```bash
+   gh repo create <repo-name> --source=. --push
+   # Or, for an existing remote:
+   # git remote add origin <repo-url> && git push -u origin main
+   ```
+3. Provision all 26 Scrum & Lifecycle labels on GitHub:
+   ```bash
+   ./scripts/gh-scrum-setup.sh
+   # Preview without making changes: ./scripts/gh-scrum-setup.sh --dry-run
+   ```
+
+## Running the 6 Agile Lifecycle Stages
+
+Every stage begins with a read-only **Session Preview** showing the exact local files and optional GitHub items in scope, and pauses at explicit checkpoints before writing files or creating issues.
+
+| Stage / Trigger | Example Prompt | Skill |
+| :--- | :--- | :--- |
+| **Lifecycle Overview & Gates** | *"Where are we in the agile lifecycle and are we ready for the next stage?"* | `agile-lifecycle` |
+| **1. Concept** | *"Let's run Concept discovery and log feasibility spikes."* | `agile-concept` |
+| **2. Inception** | *"Let's write Inception architecture, ADRs, and seed MVP issues."* | `agile-inception` |
+| **3. Iteration** | *"Let's plan Sprint 1."* (uses Scrum ceremonies below) | `scrum-*` |
+| **4. Release** | *"Let's prepare and publish release v0.1.0."* | `agile-release` |
+| **5. Maintenance** | *"Triage this production bug / review ops maintenance."* | `agile-maintenance` |
+| **6. Retirement** | *"Create the end-of-life and archival plan for this project."* | `agile-retirement` |
+
+## Running Scrum Ceremonies (Stage 3: Iteration)
+
+| Ceremony | Example Prompt | Skill |
+| :--- | :--- | :--- |
+| **Backlog Grooming** | *"Let's groom the backlog and add 3 stories for our first milestone."* | `scrum-backlog-grooming` |
+| **Sprint Planning** | *"Let's plan Sprint 1."* | `scrum-sprint-planning` |
+| **Daily Check-In** | *"Daily check-in — what should I focus on today?"* | `scrum-daily-checkin` |
+| **Sprint Review & Retro** | *"Close Sprint 1 and run a retro."* | `scrum-sprint-review-retro` |
+
+## Customizing Defaults
+
+Defaults (2-week sprints, 13-point initial capacity baseline, WIP limit of 2, modified Fibonacci `1/2/3/5/8`, DoR, and DoD) are defined in [scrum/config.md](./scrum/config.md), and stage gates are tracked in [lifecycle/status.md](./lifecycle/status.md).

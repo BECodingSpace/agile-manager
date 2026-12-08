@@ -1,0 +1,43 @@
+name: Release Checklist
+description: Stage 4 release readiness, hardening, and deployment tracking
+title: "[Release]: v"
+labels:
+  - "type:chore"
+  - "stage:release"
+  - "status:backlog"
+body:
+  - type: input
+    id: target_version
+    attributes:
+      label: Target Version
+      description: Semantic version for this release (e.g., v0.1.0).
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: included_milestones
+    attributes:
+      label: Included Milestones & Scope
+      description: Sprint Milestones and key issues/PRs included in this release.
+      placeholder: "- Sprint 1 (#milestone)\n- Key highlights..."
+    validations:
+      required: true
+  - type: textarea
+    id: pre_release_checks
+    attributes:
+      label: Pre-Release Verification Checks
+      description: Hardening gates required before tagging and publishing a GitHub Release.
+      value: |
+        - [ ] Full automated test suite and build pass cleanly
+        - [ ] Zero open `priority:P0` blockers remain for this release
+        - [ ] Release notes / `README.md` / changelog updated
+        - [ ] Release record created in `lifecycle/releases/` and rollback steps verified
+    validations:
+      required: true
+  - type: textarea
+    id: deployment_notes
+    attributes:
+      label: Deployment & Smoke-Test Notes
+      description: Environment targets, manual migration steps, or post-release verification details.
+    validations:
+      required: false
