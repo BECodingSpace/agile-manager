@@ -16,7 +16,7 @@ Provides a unified view across all 6 stages of the Classic Agile Development Lif
 
 | Stage | Skill | Primary Deliverables & GitHub Signals |
 | :--- | :--- | :--- |
-| **1. Concept** | `agile-concept` | `lifecycle/concept.md` *(JIT)*, `stage:concept` feasibility spikes |
+| **1. Concept** | `agile-concept` | `lifecycle/concept/*` *(JIT modular artifacts; spikes & Go/No-Go optional by complexity)* |
 | **2. Inception** | `agile-inception` | `lifecycle/inception.md` *(JIT)*, `lifecycle/adrs/`, MVP `status:ready` issues |
 | **3. Iteration** | `scrum-backlog-grooming`, `scrum-sprint-planning`, `scrum-daily-checkin`, `scrum-sprint-review-retro` | Active Sprint Milestone, `scrum/checkins/`, `scrum/velocity.md`, `scrum/retros/` |
 | **4. Release** | `agile-release` | `lifecycle/releases/vX.Y.Z.md` *(JIT)*, `stage:release` issues, GitHub Release |

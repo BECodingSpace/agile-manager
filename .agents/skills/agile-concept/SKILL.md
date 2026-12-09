@@ -1,51 +1,62 @@
 ---
 name: agile-concept
 description: >-
-  Facilitates Stage 1 (Concept) of the Agile Development Lifecycle for a solo
-  developer: product vision, problem framing, value hypothesis, feasibility
-  spikes on GitHub Issues, and Go/No-Go gate review. Use when starting a new
-  project or evaluating a major new product direction.
+  Facilitates Stage 1 (Concept) of the Agile Development Lifecycle with
+  scale-adaptive checkpoints: scopes project size and complexity, produces
+  modular local deliverables one at a time in lifecycle/concept/, treats
+  feasibility spikes and Go/No-Go gates as complexity-dependent, and hands off
+  to Stage 2 (agile-inception) for issue-tracker setup. Use when starting a new
+  project, feature, or product direction.
 ---
 
 # Stage 1: Concept
 
-Clarifies *what* is worth building and *why* before investing architecture or sprint effort. Works **interactively in checkpoints** — never drafts files or transitions stages without developer confirmation.
+Clarifies *what* is worth building, *who* it is for, and *how large* the Stage 1 deliverables should be before investing in architecture or issue-tracker setup. Works **interactively in 3 checkpoints** — never drafts files without scope agreement, never generates multiple artifacts in one turn, and defers issue-tracker configuration (GitHub Issues & labels) to **Stage 2: Inception** (`agile-inception`).
 
 ## Procedure
 
 1. **Read-only context check (do not write files yet)**
-   - Read `lifecycle/status.md` and `lifecycle/concept.md` (if it already exists).
-   - Optionally check existing `stage:concept` issues:
-     ```bash
-     gh issue list --state all --label "stage:concept" --limit 50 \
-       --json number,title,state,labels
-     ```
+   - Read `lifecycle/status.md` and check what files (if any) already exist in `lifecycle/concept/`.
+   - Do **not** run `gh issue` commands or create GitHub Issues during Stage 1 — configuring the issue tracker happens in **Stage 2: Inception** (`agile-inception`).
 
-2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
-   Present a short overview before asking discovery questions or editing anything:
-   - **Local files in scope:** `lifecycle/concept.md` (created from [concept-template.md](./resources/concept-template.md) / updated after Q&A) and `lifecycle/status.md` (updated only after an explicit Go/No-Go decision)
-   - **GitHub updates (optional):** Timeboxed `type:spike,stage:concept` issues only if technical unknowns need investigation
-   - **Out of scope today:** `lifecycle/inception.md`, ADRs, backlog user stories, Sprint Milestones, or later-stage docs
-   Ask the developer to confirm the scope (or skip any artifact), and ask the first batch of concise discovery questions (problem, target user, value hypothesis, non-goals, success metrics, key risks). **STOP here and wait for their reply — do not write files yet.**
+2. **Checkpoint 1 — Vision, Scope & Right-Sized Artifact Plan (STOP & wait)**
+   - **1a. Project Discovery (STOP & wait):** Ask concise questions to understand the project before proposing files:
+     1. What do you want to build (problem, goal, and target user)?
+     2. How large and complex is the project (team size, rough scope/timeline, technical or business risk)?
+     3. Is there any existing context, constraint, or prior work to factor in?
+     **STOP here and wait for their reply — do not draft artifacts yet.**
+   - **1b. Session Artifact Summary (STOP & confirm):** Based on their answers, recommend a tailored list of files to create under `lifecycle/concept/`, scaled to project complexity:
+     - **Small feature / internal tool / solo project:** `product-vision.md`, `definition-of-done.md`, `initial-backlog.md` *(feasibility spikes and Go/No-Go gate omitted by default unless requested)*
+     - **Startup MVP / small team:** Small tier + `lean-canvas.md`, `user-personas.md`, `story-map.md`, `wireframes.md`, plus optional `feasibility-spikes.md` and/or `go-no-go.md` if technical or market uncertainty warrants them
+     - **Enterprise / multi-team system:** Startup tier + `project-charter.md`, `risk-register.md`, `feasibility-spikes.md`, and `go-no-go.md`
+   - **Out of scope for Stage 1:** Configuring the issue tracker (GitHub Issues & labels), architecture & ADRs, Sprint Milestones, or later-stage deliverables (deferred to **Stage 2: Inception** and beyond).
+   - **STOP here and wait** for the user to confirm, add, remove, or reorder the session artifacts before drafting anything.
 
-3. **Checkpoint 2 — Draft `lifecycle/concept.md` from user answers (STOP & wait)**
-   - Using [concept-template.md](./resources/concept-template.md) (if creating for the first time), write/update **only** `lifecycle/concept.md` with the developer's confirmed answers (leaving Go/No-Go as `Pending` unless explicitly decided).
-   - Summarize what was written, flag any unresolved technical unknowns, and ask:
-     1. Would you like to adjust anything in `lifecycle/concept.md`?
-     2. Should I create any `type:spike,stage:concept` GitHub Issues for open unknowns?
-     3. Are you ready to record a **Go / No-Go / Pivot** decision?
-   **STOP and wait for confirmation** before creating GitHub Issues or updating `lifecycle/status.md`.
+3. **Checkpoint 2 — Iterative One-at-a-Time Artifact Creation Loop (STOP at each step)**
+   Work through the confirmed session artifacts **strictly one document at a time** — never create or edit multiple artifacts in a single turn. For the current artifact:
+   1. **Ask:** Lay out concisely what information is needed from the user to produce `lifecycle/concept/<artifact>.md` (guided by its modular template below). **STOP and wait for their answers.**
+   2. **Clarify:** If any answer contains ambiguity, gaps, or uncertainty, ask targeted clarifying follow-up questions before drafting (never silently guess or invent requirements). **STOP and wait.**
+   3. **Draft & review:** Once all questions for this artifact are answered, create `lifecycle/concept/<artifact>.md` from its matching template in `./resources/` (or a clean bespoke structure if custom), present a brief summary, and ask the user to review it. **STOP and wait for feedback.**
+   4. **Refine & advance:** Apply any requested edits until the user confirms they are satisfied with the document. Only then move to the next artifact in the list and repeat from step 1.
+   *(When `feasibility-spikes.md` or `go-no-go.md` is included for medium/large projects, handle it inside this exact same one-at-a-time loop in `lifecycle/concept/` without creating GitHub Issues.)*
 
-4. **Checkpoint 3 — Optional feasibility spikes (only if confirmed)**
-   Create only the specific spikes the developer approved:
-   ```bash
-   gh issue create --title "[Spike]: <research question>" \
-     --body "Timebox: <e.g., 2 hours>. Deliverable: findings recorded in issue comment and lifecycle/concept.md." \
-     --label "type:spike,stage:concept,priority:P1,status:backlog"
-   ```
-   **STOP and wait for confirmation** before recording Go/No-Go or updating `lifecycle/status.md`.
+4. **Checkpoint 3 — Project Summary, Final Q&A & Session Handoff (STOP & wait)**
+   - Once all scoped artifacts in `lifecycle/concept/` are approved, give a concise summary of what you understand the user's project is about based on everything created in the session.
+   - Ask if the user has any other questions about what was made today (and ask whether to update `lifecycle/status.md` to record Stage 1 readiness for `2. Inception`; only edit `lifecycle/status.md` if explicitly confirmed).
+   - Once the user has no further questions, end the session cleanly and tell them they can start the next stage (**Stage 2: Inception** / `agile-inception`) in a new conversation.
 
-5. **Checkpoint 4 — Stage 1 Go / No-Go gate (only if confirmed)**
-   - Review Stage 1 exit criteria in `lifecycle/status.md` with the developer.
-   - Record the explicit **Go / No-Go / Pivot** decision in `lifecycle/concept.md`.
-   - Only when the developer explicitly approves transitioning to Stage 2, update `lifecycle/status.md` to `2. Inception`, remind them to commit with `lifecycle: complete Concept brief`, and offer to start `agile-inception` in the next turn.
+## Modular Template Reference
+
+| Project Tier / Trigger | Template (`./resources/`) | Output (`lifecycle/concept/`) |
+| :--- | :--- | :--- |
+| **Core / Small** | [product-vision-template.md](./resources/product-vision-template.md) | `product-vision.md` |
+| **Core / Small** | [definition-of-done-template.md](./resources/definition-of-done-template.md) | `definition-of-done.md` |
+| **Core / Small** | [initial-backlog-template.md](./resources/initial-backlog-template.md) | `initial-backlog.md` |
+| **Startup / Small Team** | [lean-canvas-template.md](./resources/lean-canvas-template.md) | `lean-canvas.md` |
+| **Startup / Small Team** | [user-personas-template.md](./resources/user-personas-template.md) | `user-personas.md` |
+| **Startup / Small Team** | [story-map-template.md](./resources/story-map-template.md) | `story-map.md` |
+| **Startup / Small Team** | [wireframes-template.md](./resources/wireframes-template.md) | `wireframes.md` |
+| **Enterprise / Multi-Team** | [project-charter-template.md](./resources/project-charter-template.md) | `project-charter.md` |
+| **Enterprise / Multi-Team** | [risk-register-template.md](./resources/risk-register-template.md) | `risk-register.md` |
+| **Complexity-Dependent** | [feasibility-spikes-template.md](./resources/feasibility-spikes-template.md) | `feasibility-spikes.md` |
+| **Complexity-Dependent** | [go-no-go-template.md](./resources/go-no-go-template.md) | `go-no-go.md` |

@@ -12,7 +12,7 @@ A lightweight, GitHub-native workspace supporting both the **6-stage Classic Agi
   - `lifecycle/status.md` — Active lifecycle stage, target release, stage-gate exit checklists, and transition log
   - `lifecycle/adrs/` — Lightweight Architecture Decision Records (`0000-adr-template.md`)
   - `lifecycle/releases/` — Stage 4 release readiness and rollback records (`vX.Y.Z.md`, *created just-in-time from `.agents/skills/agile-release/resources/` when Stage 4 starts*)
-  - `lifecycle/concept.md` — Stage 1 vision, value hypothesis, non-goals, success metrics, and Go/No-Go gate (*created just-in-time from `.agents/skills/agile-concept/resources/` when Stage 1 starts*)
+  - `lifecycle/concept/` — Stage 1 modular Concept artifacts (*created just-in-time from `.agents/skills/agile-concept/resources/` based on project size/complexity*, including local seed `initial-backlog.md` and `definition-of-done.md` before GitHub Issues is configured in Stage 2)
   - `lifecycle/inception.md` — Stage 2 architecture sketch, tech stack, readiness checklist, and MVP roadmap (*created just-in-time from `.agents/skills/agile-inception/resources/` when Stage 2 starts*)
   - `lifecycle/maintenance.md` — Stage 5 ops runbook, monitoring, rollback steps, and incident summary (*created just-in-time from `.agents/skills/agile-maintenance/resources/` when Stage 4/5 starts*)
   - `lifecycle/retirement.md` — Stage 6 end-of-life timeline, migration/teardown checklists, and post-mortem (*created just-in-time from `.agents/skills/agile-retirement/resources/` when Stage 6 starts*)
@@ -51,8 +51,8 @@ Every stage begins with a read-only **Session Preview** showing the exact local 
 | Stage / Trigger | Example Prompt | Skill |
 | :--- | :--- | :--- |
 | **Lifecycle Overview & Gates** | *"Where are we in the agile lifecycle and are we ready for the next stage?"* | `agile-lifecycle` |
-| **1. Concept** | *"Let's run Concept discovery and log feasibility spikes."* | `agile-concept` |
-| **2. Inception** | *"Let's write Inception architecture, ADRs, and seed MVP issues."* | `agile-inception` |
+| **1. Concept** | *"Let's start Concept discovery for my new project."* | `agile-concept` |
+| **2. Inception** | *"Let's write Inception architecture, configure GitHub Issues, and seed MVP issues."* | `agile-inception` |
 | **3. Iteration** | *"Let's plan Sprint 1."* (uses Scrum ceremonies below) | `scrum-*` |
 | **4. Release** | *"Let's prepare and publish release v0.1.0."* | `agile-release` |
 | **5. Maintenance** | *"Triage this production bug / review ops maintenance."* | `agile-maintenance` |

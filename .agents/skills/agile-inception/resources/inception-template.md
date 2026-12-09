@@ -1,6 +1,6 @@
 # Stage 2: Inception & Architecture
 
-> **Lifecycle Stage:** `2. Inception` | **Prerequisite:** Go decision in [concept.md](./concept.md) | **Tracker:** [status.md](./status.md)
+> **Lifecycle Stage:** `2. Inception` | **Prerequisite:** Stage 1 artifacts in `lifecycle/concept/` | **Tracker:** [status.md](./status.md)
 
 Establish a just-enough technical blueprint, environment readiness, and initial MVP backlog before starting Sprint 1 (`3. Iteration`).
 
@@ -48,6 +48,7 @@ Record significant technical trade-offs using [0000-adr-template.md](./adrs/0000
 
 ## Initial Backlog Seeding Checklist
 
-- [ ] Core MVP epics/capabilities broken into GitHub Issues (`status:backlog` or `stage:inception` for setup chores)
+- [ ] Stage 1 `lifecycle/concept/definition-of-done.md` (if present) synced into [scrum/config.md](../scrum/config.md)
+- [ ] Core MVP items (seeded from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items) created as GitHub Issues (`status:backlog` or `stage:inception` for setup chores)
 - [ ] At least 1–2 sprints worth of top-priority issues refined to `status:ready` (`pts:1..8`) via `scrum-backlog-grooming`
 - [ ] Ready to initialize **Sprint 1** via `scrum-sprint-planning`

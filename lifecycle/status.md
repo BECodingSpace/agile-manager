@@ -3,7 +3,7 @@
 ```yaml
 current_stage: "1. Concept"
 target_release: "v0.1.0"
-last_updated: "2026-12-08"
+last_updated: "2026-12-09"
 active_cycle: 1
 ```
 
@@ -17,21 +17,21 @@ active_cycle: 1
 
 Solo Scrum (configured in [scrum/config.md](../scrum/config.md)) governs **Stage 3: Iteration**. All actionable backlog items, spikes, bugs, incidents, sprints, and releases live on GitHub Issues, Milestones, and GitHub Releases.
 
-Stage deliverables (`lifecycle/concept.md`, `lifecycle/inception.md`, `lifecycle/releases/vX.Y.Z.md`, `lifecycle/maintenance.md`, `lifecycle/retirement.md`) are created **just-in-time** when their stage begins (from `.agents/skills/agile-*/resources/`), never pre-populated in advance.
+Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/releases/vX.Y.Z.md`, `lifecycle/maintenance.md`, `lifecycle/retirement.md`) are created **just-in-time** when their stage begins (from `.agents/skills/agile-*/resources/`), never pre-populated in advance.
 
 ## Stage-Gate Exit Checklists
 
 ### Stage 1: Concept
-- [ ] Problem statement, target user, and value hypothesis documented in `lifecycle/concept.md`
-- [ ] Non-goals, measurable success metrics, and key constraints/risks captured
-- [ ] Critical feasibility unknowns triaged (or logged as `stage:concept` + `type:spike` GitHub Issues and resolved)
-- [ ] Explicit **Go / No-Go** decision recorded in `lifecycle/concept.md`
+- [ ] Scoped Stage 1 Concept artifacts drafted and approved in `lifecycle/concept/` (e.g., `product-vision.md`, `definition-of-done.md`, `initial-backlog.md`, plus scale-appropriate artifacts)
+- [ ] *(Optional — medium/large projects)* Critical feasibility unknowns documented in `lifecycle/concept/feasibility-spikes.md` *(mark N/A if skipped)*
+- [ ] *(Optional — medium/large projects)* Explicit **Go / No-Go** decision recorded in `lifecycle/concept/go-no-go.md` *(mark N/A if skipped)*
+- [ ] Project summary reviewed and Stage 1 session handed off for Stage 2
 
 ### Stage 2: Inception
 - [ ] System overview, tech stack, and initial `v0.1.0` roadmap documented in `lifecycle/inception.md`
 - [ ] Key technical choices captured as ADRs under [adrs/](./adrs/0000-adr-template.md)
-- [ ] Local dev environment, CI/verification checks, and GitHub Scrum labels (`./scripts/gh-scrum-setup.sh`) ready
-- [ ] MVP backlog seeded on GitHub Issues with enough `status:ready` (`<= 8` pts) stories for Sprint 1
+- [ ] Local dev environment, CI/verification checks, issue tracker labels (`./scripts/gh-scrum-setup.sh`), and `scrum/config.md` DoD (synced from `lifecycle/concept/definition-of-done.md` if present) ready
+- [ ] MVP backlog seeded on GitHub Issues (imported from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items if present) with enough `status:ready` (`<= 8` pts) stories for Sprint 1
 
 ### Stage 3: Iteration (Solo Scrum)
 - [ ] Planned sprint(s) for `target_release` completed cleanly via `scrum-sprint-review-retro`
