@@ -14,12 +14,12 @@ Establishes just enough architecture, technical decisions, tooling readiness, an
 ## Procedure
 
 1. **Read-only prerequisite & context check (do not write files yet)**
-   - Read `lifecycle/status.md`, all Concept artifacts present in `lifecycle/concept/`, and `lifecycle/inception.md` (if present).
-   - If `lifecycle/concept/` has no Concept artifacts, or if `lifecycle/concept/go-no-go.md` exists and still shows `Status: Pending` / `No-Go`, flag this to the developer before proceeding with Stage 2 work.
+   - Identify the target project repository and read `<project>/lifecycle/status.md` (if absent, note that lifecycle tracking is uninitialized and offer to initialize from `.agents/skills/agile-lifecycle/resources/status-template.md` upon confirmation — never read or write project status inside `agile-manager`), all Concept artifacts present in `<project>/lifecycle/concept/`, and `<project>/lifecycle/inception.md` (if present).
+   - If `<project>/lifecycle/concept/` has no Concept artifacts, or if `<project>/lifecycle/concept/go-no-go.md` exists and still shows `Status: Pending` / `No-Go`, flag this to the developer before proceeding with Stage 2 work.
 
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present a short overview before asking technical questions or editing anything:
-   - **Local files in scope:** `lifecycle/inception.md` (created from [inception-template.md](./resources/inception-template.md) if absent), approved ADRs in `lifecycle/adrs/`, optional sync of `lifecycle/concept/definition-of-done.md` into `scrum/config.md`, and `lifecycle/status.md` (updated only at gate close)
+   - **Local files in scope:** `<project>/lifecycle/inception.md` (created from [inception-template.md](./resources/inception-template.md) if absent), approved ADRs in `<project>/lifecycle/adrs/`, optional sync of `<project>/lifecycle/concept/definition-of-done.md` into `scrum/config.md`, and `<project>/lifecycle/status.md` (updated only at gate close)
    - **GitHub updates in scope:** Issue tracker configuration & label check (`./scripts/gh-scrum-setup.sh`), approved `stage:inception` setup chores, and initial `status:backlog` MVP issues seeded from `lifecycle/concept/initial-backlog.md` (and any unresolved `lifecycle/concept/feasibility-spikes.md` items)
    - **Out of scope today:** Sprint Milestones, sprint planning, `lifecycle/releases/`, `lifecycle/maintenance.md`, or `lifecycle/retirement.md`
    Ask the developer to confirm the scope, then ask concise questions covering system overview, tech stack, local verification commands, and `v0.1.0` MVP capabilities. **STOP here and wait for their reply — do not write files yet.**
@@ -29,7 +29,7 @@ Establishes just enough architecture, technical decisions, tooling readiness, an
    - For developer-approved technical decisions, create numbered ADRs (`lifecycle/adrs/0001-<slug>.md`, incrementing `NNNN`) from `lifecycle/adrs/0000-adr-template.md` and index them in `lifecycle/inception.md`.
    - If `lifecycle/concept/definition-of-done.md` exists, compare it with `scrum/config.md` and propose any confirmed DoD updates.
    - Review repo, CI, and Scrum label readiness (`./scripts/gh-scrum-setup.sh --dry-run`), and propose an initial list of `stage:inception` chores and `status:backlog` MVP GitHub Issues (incorporating `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items).
-   **STOP and wait for confirmation** before creating GitHub Issues or advancing `lifecycle/status.md`.
+   **STOP and wait for confirmation** before creating GitHub Issues or advancing `<project>/lifecycle/status.md`.
 
 4. **Checkpoint 3 — Configure issue tracker & seed approved MVP GitHub Issues (only if confirmed)**
    Run `./scripts/gh-scrum-setup.sh` if labels are not yet provisioned, then create only the specific setup chores and initial MVP backlog items the developer approved:
@@ -37,8 +37,8 @@ Establishes just enough architecture, technical decisions, tooling readiness, an
    gh issue create --title "[Chore]: <setup task>" \
      --label "type:chore,stage:inception,priority:P1,status:backlog"
    ```
-   Recommend running `scrum-backlog-grooming` in a follow-up turn so at least 1–2 sprints of top-priority issues are refined to `status:ready` (`pts:1..8`). **STOP and wait for confirmation** before updating `lifecycle/status.md`.
+   Recommend running `scrum-backlog-grooming` in a follow-up turn so at least 1–2 sprints of top-priority issues are refined to `status:ready` (`pts:1..8`). **STOP and wait for confirmation** before updating `<project>/lifecycle/status.md`.
 
 5. **Checkpoint 4 — Stage 2 Gate & Handoff (only if confirmed)**
-   - Audit Stage 2 exit criteria in `lifecycle/status.md` with the developer.
-   - Only when the developer explicitly approves advancing, update `lifecycle/status.md` to `3. Iteration` with a Phase Transition History row, point to `scrum-sprint-planning`, and remind them to commit `lifecycle/` updates with `lifecycle: complete Inception setup`.
+   - Audit Stage 2 exit criteria in `<project>/lifecycle/status.md` with the developer.
+   - Only when the developer explicitly approves advancing, create (from `.agents/skills/agile-lifecycle/resources/status-template.md` if absent) or update `<project>/lifecycle/status.md` to `3. Iteration` with a Phase Transition History row, point to `scrum-sprint-planning`, and remind them to commit `lifecycle/` updates with `lifecycle: complete Inception setup`.

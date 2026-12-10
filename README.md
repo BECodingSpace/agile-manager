@@ -8,9 +8,9 @@ A lightweight, GitHub-native workspace supporting both the **6-stage Classic Agi
   - `.github/ISSUE_TEMPLATE/` — Structured forms for User Stories, Bugs, Chores/Spikes, Stage 4 Release Checklists, and Stage 5 Production Incidents (plus blank issues for Inbox capture)
   - `.github/PULL_REQUEST_TEMPLATE.md` — PR checklist aligned with the Definition of Done
   - `scripts/gh-scrum-setup.sh` — Idempotent label bootstrapper (`status:*`, `priority:*`, `type:*`, `pts:*`, `stage:*`, `blocked`, `carryover` — 26 labels)
-- **`lifecycle/`** (macro stage tracker & just-in-time non-backlog deliverables)
-  - `lifecycle/status.md` — Active lifecycle stage, target release, stage-gate exit checklists, and transition log
-  - `lifecycle/adrs/` — Lightweight Architecture Decision Records (`0000-adr-template.md`)
+- **`lifecycle/` (per target project)** (macro stage tracker & just-in-time non-backlog deliverables stored in `<project>/lifecycle/`, not inside `agile-manager`)
+  - `<project>/lifecycle/status.md` — Active lifecycle stage, target release, stage-gate exit checklists, and transition log (*initialized just-in-time from `.agents/skills/agile-lifecycle/resources/status-template.md`*)
+  - `lifecycle/adrs/` — Lightweight Architecture Decision Records (`0000-adr-template.md` template in `agile-manager`; project ADRs in `<project>/lifecycle/adrs/`)
   - `lifecycle/releases/` — Stage 4 release readiness and rollback records (`vX.Y.Z.md`, *created just-in-time from `.agents/skills/agile-release/resources/` when Stage 4 starts*)
   - `lifecycle/concept/` — Stage 1 modular Concept artifacts (*created just-in-time from `.agents/skills/agile-concept/resources/` based on project size/complexity*, including local seed `initial-backlog.md` and `definition-of-done.md` before GitHub Issues is configured in Stage 2)
   - `lifecycle/inception.md` — Stage 2 architecture sketch, tech stack, readiness checklist, and MVP roadmap (*created just-in-time from `.agents/skills/agile-inception/resources/` when Stage 2 starts*)
@@ -69,4 +69,4 @@ Every stage begins with a read-only **Session Preview** showing the exact local 
 
 ## Customizing Defaults
 
-Defaults (2-week sprints, 13-point initial capacity baseline, WIP limit of 2, modified Fibonacci `1/2/3/5/8`, DoR, and DoD) are defined in [scrum/config.md](./scrum/config.md), and stage gates are tracked in [lifecycle/status.md](./lifecycle/status.md).
+Defaults (2-week sprints, 13-point initial capacity baseline, WIP limit of 2, modified Fibonacci `1/2/3/5/8`, DoR, and DoD) are defined in [scrum/config.md](./scrum/config.md), and stage gates are tracked per project in `<project>/lifecycle/status.md` (initialized from [status-template.md](./.agents/skills/agile-lifecycle/resources/status-template.md)).

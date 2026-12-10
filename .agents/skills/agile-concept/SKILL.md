@@ -16,16 +16,18 @@ Clarifies *what* is worth building, *who* it is for, and *how large* the Stage 1
 ## Procedure
 
 1. **Read-only context check (do not write files yet)**
-   - Read `lifecycle/status.md` and check what files (if any) already exist in `lifecycle/concept/`.
+   - Identify the target project repository and check `<project>/lifecycle/status.md` (if present — never read or write project lifecycle status inside `agile-manager`) and what files (if any) already exist in `<project>/lifecycle/concept/`.
    - Do **not** run `gh issue` commands or create GitHub Issues during Stage 1 — configuring the issue tracker happens in **Stage 2: Inception** (`agile-inception`).
 
 2. **Checkpoint 1 — Vision, Scope & Right-Sized Artifact Plan (STOP & wait)**
-   - **1a. Project Discovery (STOP & wait):** Ask concise questions to understand the project before proposing files:
-     1. What do you want to build (problem, goal, and target user)?
+   - **1a. Project Discovery (plain text):** Ask concise questions to understand the project before proposing files:
+     1. What is the problem?
+     2. What do you want to solve?
+     3. Who is this for?
      2. How large and complex is the project (team size, rough scope/timeline, technical or business risk)?
      3. Is there any existing context, constraint, or prior work to factor in?
      **STOP here and wait for their reply — do not draft artifacts yet.**
-   - **1b. Session Artifact Summary (STOP & confirm):** Based on their answers, recommend a tailored list of files to create under `lifecycle/concept/`, scaled to project complexity:
+   - **1b. Session Artifact Summary (ask_question, is_multi-select: true):** Based on their answers, recommend a tailored list of files to create under `lifecycle/concept/`, scaled to project complexity:
      - **Small feature / internal tool / solo project:** `product-vision.md`, `definition-of-done.md`, `initial-backlog.md` *(feasibility spikes and Go/No-Go gate omitted by default unless requested)*
      - **Startup MVP / small team:** Small tier + `lean-canvas.md`, `user-personas.md`, `story-map.md`, `wireframes.md`, plus optional `feasibility-spikes.md` and/or `go-no-go.md` if technical or market uncertainty warrants them
      - **Enterprise / multi-team system:** Startup tier + `project-charter.md`, `risk-register.md`, `feasibility-spikes.md`, and `go-no-go.md`
@@ -41,8 +43,8 @@ Clarifies *what* is worth building, *who* it is for, and *how large* the Stage 1
    *(When `feasibility-spikes.md` or `go-no-go.md` is included for medium/large projects, handle it inside this exact same one-at-a-time loop in `lifecycle/concept/` without creating GitHub Issues.)*
 
 4. **Checkpoint 3 — Project Summary, Final Q&A & Session Handoff (STOP & wait)**
-   - Once all scoped artifacts in `lifecycle/concept/` are approved, give a concise summary of what you understand the user's project is about based on everything created in the session.
-   - Ask if the user has any other questions about what was made today (and ask whether to update `lifecycle/status.md` to record Stage 1 readiness for `2. Inception`; only edit `lifecycle/status.md` if explicitly confirmed).
+   - Once all scoped artifacts in `<project>/lifecycle/concept/` are approved, give a concise summary of what you understand the user's project is about based on everything created in the session.
+   - Ask if the user has any other questions about what was made today (and ask whether to initialize/update `<project>/lifecycle/status.md` from `.agents/skills/agile-lifecycle/resources/status-template.md` if absent to record Stage 1 readiness for `2. Inception`; only create or edit `<project>/lifecycle/status.md` if explicitly confirmed, and never inside `agile-manager`).
    - Once the user has no further questions, end the session cleanly and tell them they can start the next stage (**Stage 2: Inception** / `agile-inception`) in a new conversation.
 
 ## Modular Template Reference

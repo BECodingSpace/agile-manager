@@ -14,7 +14,7 @@ Coordinates the final hardening, verification, documentation, and publishing of 
 ## Procedure
 
 1. **Read-only release & readiness audit (do not write files yet)**
-   - Read `lifecycle/status.md`, `scrum/config.md`, `scrum/velocity.md`, and `lifecycle/maintenance.md` (if present).
+   - Identify the target project repository and read `<project>/lifecycle/status.md` (never track project status inside `agile-manager`; if absent, initialize from `.agents/skills/agile-lifecycle/resources/status-template.md` only upon confirmation), `scrum/config.md`, `scrum/velocity.md`, and `<project>/lifecycle/maintenance.md` (if present).
    - Inspect Milestones, releases, tags, open blockers (`priority:P0` or `stage:release`), and working tree status:
      ```bash
      gh api 'repos/{owner}/{repo}/milestones?state=all' \
@@ -31,7 +31,7 @@ Coordinates the final hardening, verification, documentation, and publishing of 
 
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present the readiness findings and a short overview before editing anything or running releases:
-   - **Local files in scope:** `lifecycle/releases/vX.Y.Z.md` (created from [release-record-template.md](./resources/release-record-template.md)), ops/rollback updates in `lifecycle/maintenance.md` (created from `.agents/skills/agile-maintenance/resources/maintenance-template.md` if absent), and `lifecycle/status.md` (at gate close)
+   - **Local files in scope:** `<project>/lifecycle/releases/vX.Y.Z.md` (created from [release-record-template.md](./resources/release-record-template.md)), ops/rollback updates in `<project>/lifecycle/maintenance.md` (created from `.agents/skills/agile-maintenance/resources/maintenance-template.md` if absent), and `<project>/lifecycle/status.md` (at gate close)
    - **GitHub updates in scope:** Optional `stage:release` checklist issue (matching `.github/ISSUE_TEMPLATE/release-checklist.yml`); Git tag + `gh release create` (only after explicit publish confirmation)
    - **Out of scope today:** New feature stories, next sprint creation, or `lifecycle/retirement.md`
    Confirm the target Semantic Version (`vX.Y.Z`), included Milestones/commits, and whether to create a `stage:release` checklist issue. **STOP here and wait for confirmation — do not write files, create issues, or tag yet.**
@@ -50,4 +50,4 @@ Coordinates the final hardening, verification, documentation, and publishing of 
      ```
    - Verify DoD and close any open `stage:release` issues (`gh issue edit <N> --remove-label "status:in-progress,status:in-review,blocked"` then `gh issue close <N>`).
    - Update `lifecycle/maintenance.md` (if confirmed) with production version, health checks, or changed rollback steps.
-   - Audit Stage 4 exit criteria in `lifecycle/status.md`, ask whether to transition to `5. Maintenance` (`agile-maintenance`) or start a new `3. Iteration` cycle (`scrum-sprint-planning`), and update `lifecycle/status.md` only per the developer's explicit choice. Remind them to commit with `lifecycle: record release vX.Y.Z`.
+   - Audit Stage 4 exit criteria in `<project>/lifecycle/status.md`, ask whether to transition to `5. Maintenance` (`agile-maintenance`) or start a new `3. Iteration` cycle (`scrum-sprint-planning`), and update `<project>/lifecycle/status.md` only per the developer's explicit choice. Remind them to commit with `lifecycle: record release vX.Y.Z`.

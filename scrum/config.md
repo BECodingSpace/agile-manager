@@ -1,6 +1,6 @@
 # Solo Scrum Configuration & Working Agreements
 
-This file defines the active Scrum parameters, label taxonomy, Milestone format, Definition of Ready (DoR), and Definition of Done (DoD) for this project. Solo Scrum governs **Stage 3: Iteration** within the 6-stage Agile Development Lifecycle tracked in [lifecycle/status.md](../lifecycle/status.md). Update these agreements during retrospectives whenever the team-of-one workflow needs adjustment.
+This file defines the active Scrum parameters, label taxonomy, Milestone format, Definition of Ready (DoR), and Definition of Done (DoD) for this project. Solo Scrum governs **Stage 3: Iteration** within the 6-stage Agile Development Lifecycle tracked per project in `<project>/lifecycle/status.md` (template: [status-template.md](../.agents/skills/agile-lifecycle/resources/status-template.md)). Update these agreements during retrospectives whenever the team-of-one workflow needs adjustment.
 
 ## Sprint & Capacity Parameters
 

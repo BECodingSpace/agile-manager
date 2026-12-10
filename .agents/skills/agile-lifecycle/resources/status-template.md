@@ -3,7 +3,7 @@
 ```yaml
 current_stage: "1. Concept"
 target_release: "v0.1.0"
-last_updated: "2026-12-09"
+last_updated: "YYYY-MM-DD"
 active_cycle: 1
 ```
 
@@ -15,9 +15,9 @@ active_cycle: 1
                                         └─────── Next release / feature cycle ──────┘
 ```
 
-Solo Scrum (configured in [scrum/config.md](../scrum/config.md)) governs **Stage 3: Iteration**. All actionable backlog items, spikes, bugs, incidents, sprints, and releases live on GitHub Issues, Milestones, and GitHub Releases.
+Solo Scrum (configured in `scrum/config.md`) governs **Stage 3: Iteration**. All actionable backlog items, spikes, bugs, incidents, sprints, and releases live on GitHub Issues, Milestones, and GitHub Releases.
 
-Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/releases/vX.Y.Z.md`, `lifecycle/maintenance.md`, `lifecycle/retirement.md`) are created **just-in-time** when their stage begins (from `.agents/skills/agile-*/resources/`), never pre-populated in advance.
+Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/releases/vX.Y.Z.md`, `lifecycle/maintenance.md`, `lifecycle/retirement.md`) are created **just-in-time** when their stage begins, never pre-populated in advance.
 
 ## Stage-Gate Exit Checklists
 
@@ -29,18 +29,18 @@ Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/
 
 ### Stage 2: Inception
 - [ ] System overview, tech stack, and initial `v0.1.0` roadmap documented in `lifecycle/inception.md`
-- [ ] Key technical choices captured as ADRs under [adrs/](./adrs/0000-adr-template.md)
+- [ ] Key technical choices captured as ADRs under `lifecycle/adrs/`
 - [ ] Local dev environment, CI/verification checks, issue tracker labels (`./scripts/gh-scrum-setup.sh`), and `scrum/config.md` DoD (synced from `lifecycle/concept/definition-of-done.md` if present) ready
 - [ ] MVP backlog seeded on GitHub Issues (imported from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items if present) with enough `status:ready` (`<= 8` pts) stories for Sprint 1
 
 ### Stage 3: Iteration (Solo Scrum)
 - [ ] Planned sprint(s) for `target_release` completed cleanly via `scrum-sprint-review-retro`
 - [ ] All release-critical acceptance criteria verified and sprint issues closed per DoD
-- [ ] Velocity recorded in [scrum/velocity.md](../scrum/velocity.md) and no `priority:P0` blockers remain open
+- [ ] Velocity recorded in `scrum/velocity.md` and no `priority:P0` blockers remain open
 
 ### Stage 4: Release
 - [ ] Automated tests, build, and release hardening checks pass on a clean working tree
-- [ ] Release record created under [releases/](./releases/.gitkeep) (`lifecycle/releases/vX.Y.Z.md`)
+- [ ] Release record created under `lifecycle/releases/vX.Y.Z.md`
 - [ ] Annotated Git tag and GitHub Release published (with developer confirmation) and smoke-tested
 - [ ] Operational and rollback notes updated in `lifecycle/maintenance.md`
 
@@ -58,4 +58,4 @@ Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/
 
 | Date | From | To | Release / Notes |
 | :--- | :--- | :--- | :--- |
-| 2026-12-03 | — | 1. Concept | Initialized 6-stage Agile SDLC + Solo Scrum workspace |
+| YYYY-MM-DD | — | 1. Concept | Initialized project lifecycle status |

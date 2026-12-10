@@ -22,7 +22,7 @@ Creates the next Sprint Milestone on GitHub, selects `status:ready` issues align
 
 2. **Load configuration, lifecycle stage, velocity, and retro experiments**
    - Read `scrum/config.md` (`sprint_length_days`, `initial_capacity_points`, DoR).
-   - Read `lifecycle/status.md`: if `current_stage` is `1. Concept` or `2. Inception`, remind the developer to confirm Inception readiness and transition `lifecycle/status.md` to `3. Iteration`; if `5. Maintenance`, note starting a new Iteration cycle (`active_cycle` and `target_release`).
+   - Read the target project's `<project>/lifecycle/status.md` (never inside `agile-manager`; if absent, initialize from `.agents/skills/agile-lifecycle/resources/status-template.md` only with developer confirmation): if `current_stage` is `1. Concept` or `2. Inception`, remind the developer to confirm Inception readiness and transition `<project>/lifecycle/status.md` to `3. Iteration`; if `5. Maintenance`, note starting a new Iteration cycle (`active_cycle` and `target_release`).
    - Read `scrum/velocity.md` for the rolling 3-sprint average velocity.
    - Check `scrum/retros/` for the most recent `sprint-*-retro.md` and note any agreed process experiments to carry into this sprint.
 

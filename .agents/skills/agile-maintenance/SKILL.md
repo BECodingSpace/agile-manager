@@ -14,7 +14,7 @@ Keeps shipped releases reliable in production, handles urgent `priority:P0` hotf
 ## Procedure
 
 1. **Read-only Maintenance context & GitHub state check (do not write files yet)**
-   - Read `lifecycle/status.md`, `lifecycle/maintenance.md` (if present), and `scrum/config.md`.
+   - Identify the target project repository and read `<project>/lifecycle/status.md` (never track project status inside `agile-manager`; if absent, initialize from `.agents/skills/agile-lifecycle/resources/status-template.md` only upon confirmation), `<project>/lifecycle/maintenance.md` (if present), and `scrum/config.md`.
    - Inspect open maintenance issues, open bugs, recent releases, and any active Sprint Milestone:
      ```bash
      gh issue list --state open --limit 100 --json number,title,labels | jq -r '
@@ -28,7 +28,7 @@ Keeps shipped releases reliable in production, handles urgent `priority:P0` hotf
 
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present current Maintenance status and a short overview before modifying files or creating issues:
-   - **Local files in scope:** `lifecycle/maintenance.md` (created from [maintenance-template.md](./resources/maintenance-template.md) if absent), and `lifecycle/status.md` (updated only if branching to `3. Iteration` or `6. Retirement`)
+   - **Local files in scope:** `<project>/lifecycle/maintenance.md` (created from [maintenance-template.md](./resources/maintenance-template.md) if absent), and `<project>/lifecycle/status.md` (updated only if branching to `3. Iteration` or `6. Retirement`)
    - **GitHub updates in scope:** Approved `stage:maintenance` or `priority:P0` incident issues
    - **Out of scope today:** Unapproved refactors, publishing patch releases without `agile-release` confirmation, or `lifecycle/retirement.md`
    Ask which flow to run (**Flow A:** P0 Incident/Hotfix, **Flow B:** Routine Health & Upkeep Check, **Flow C:** Branch to next Iteration vs. Retirement) and gather details. **STOP here and wait for confirmation — do not write files or create issues yet.**
@@ -43,9 +43,9 @@ Keeps shipped releases reliable in production, handles urgent `priority:P0` hotf
      1. Review health checks, logs, backups, and dependency updates in `lifecycle/maintenance.md` (creating it from [maintenance-template.md](./resources/maintenance-template.md) if absent).
      2. Create only developer-approved non-urgent upkeep tasks as unmilestoned `stage:maintenance` + `status:backlog` GitHub Issues (`gh issue create ...`).
    - **Flow C — Lifecycle Branching Assessment:**
-     Summarize readiness to either start a new Iteration cycle (`3. Iteration`) or move to End-of-Life (`6. Retirement`) and **STOP** for explicit decision confirmation before editing `lifecycle/status.md`.
+     Summarize readiness to either start a new Iteration cycle (`3. Iteration`) or move to End-of-Life (`6. Retirement`) and **STOP** for explicit decision confirmation before editing `<project>/lifecycle/status.md`.
 
 4. **Checkpoint 3 — Lifecycle Branching (only if confirmed)**
-   - **Next Iteration cycle:** Increment `active_cycle`, set the new `target_release`, and update `lifecycle/status.md` to `3. Iteration`, then point to `scrum-backlog-grooming` / `scrum-sprint-planning`.
-   - **End-of-Life:** Update `lifecycle/status.md` to `6. Retirement` and point to `agile-retirement`.
+   - **Next Iteration cycle:** Increment `active_cycle`, set the new `target_release`, and update `<project>/lifecycle/status.md` to `3. Iteration`, then point to `scrum-backlog-grooming` / `scrum-sprint-planning`.
+   - **End-of-Life:** Update `<project>/lifecycle/status.md` to `6. Retirement` and point to `agile-retirement`.
    Remind the user to commit updates with `lifecycle: update maintenance log` (or `lifecycle: transition to <Stage>`).

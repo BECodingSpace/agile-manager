@@ -14,7 +14,7 @@ Decommissions a mature or superseded project cleanly: ensures data is exported, 
 ## Procedure
 
 1. **Read-only context & open GitHub work audit (do not write files yet)**
-   - Read `lifecycle/status.md`, `lifecycle/maintenance.md` (if present), and `lifecycle/retirement.md` (if present).
+   - Identify the target project repository and read `<project>/lifecycle/status.md` (never track project status inside `agile-manager`; if absent, initialize from `.agents/skills/agile-lifecycle/resources/status-template.md` only upon confirmation), `<project>/lifecycle/maintenance.md` (if present), and `<project>/lifecycle/retirement.md` (if present).
    - Inspect all remaining open GitHub Issues and Milestones:
      ```bash
      gh issue list --state open --limit 100 --json number,title,labels
@@ -23,7 +23,7 @@ Decommissions a mature or superseded project cleanly: ensures data is exported, 
 
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present open work findings and a short overview before editing anything:
-   - **Local files in scope:** `lifecycle/retirement.md` (created from [retirement-template.md](./resources/retirement-template.md) if absent), EOL banner in `README.md`, and `lifecycle/status.md` (at gate close)
+   - **Local files in scope:** `<project>/lifecycle/retirement.md` (created from [retirement-template.md](./resources/retirement-template.md) if absent), EOL banner in `README.md`, and `<project>/lifecycle/status.md` (at gate close)
    - **GitHub updates in scope:** Approved `stage:retirement` teardown issues; `gh repo archive` (only after explicit confirmation)
    - **Out of scope today:** New feature work or active sprints
    Confirm scope and ask for the EOL trigger, final supported version (`vX.Y.Z`), and target sunset/archive date. **STOP here and wait for confirmation — do not write files yet.**
@@ -43,7 +43,7 @@ Decommissions a mature or superseded project cleanly: ensures data is exported, 
 
 5. **Checkpoint 4 — Final Archival (only if confirmed)**
    - Add an **Archived / End-of-Life** notice to `README.md` (with replacement links if any) and record final lessons learned in `lifecycle/retirement.md`.
-   - Check off Stage 6 exit criteria in `lifecycle/status.md` and remind the user to commit with `lifecycle: complete Retirement plan`.
+   - Check off Stage 6 exit criteria in `<project>/lifecycle/status.md` and remind the user to commit with `lifecycle: complete Retirement plan`.
    - Only when the developer explicitly confirms archiving the GitHub repository (after final commit/push), run:
      ```bash
      gh repo archive
