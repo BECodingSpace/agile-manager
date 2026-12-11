@@ -19,7 +19,7 @@ Keeps shipped releases reliable in production, handles urgent `priority:P0` hotf
      ```bash
      gh issue list --state open --limit 100 --json number,title,labels | jq -r '
        .[] |
-       select(([.labels[].name] | index("stage:maintenance")) or ([.labels[].name] | index("type:bug"))) |
+       select(([.labels[].name] | index("priority:P0")) or (.title | startswith("[Incident]:")) or (.title | startswith("[Bug]:"))) |
        "#\(.number)\t\([.labels[].name] | join(", "))\t\(.title)"
      '
      gh release list --limit 5
@@ -29,19 +29,19 @@ Keeps shipped releases reliable in production, handles urgent `priority:P0` hotf
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present current Maintenance status and a short overview before modifying files or creating issues:
    - **Local files in scope:** `<project>/lifecycle/maintenance.md` (created from [maintenance-template.md](./resources/maintenance-template.md) if absent), and `<project>/lifecycle/status.md` (updated only if branching to `3. Iteration` or `6. Retirement`)
-   - **GitHub updates in scope:** Approved `stage:maintenance` or `priority:P0` incident issues
+   - **GitHub updates in scope:** Approved maintenance upkeep (Issue Type `Task`) or `priority:P0` incident (Issue Type `Bug`) issues
    - **Out of scope today:** Unapproved refactors, publishing patch releases without `agile-release` confirmation, or `lifecycle/retirement.md`
    Ask which flow to run (**Flow A:** P0 Incident/Hotfix, **Flow B:** Routine Health & Upkeep Check, **Flow C:** Branch to next Iteration vs. Retirement) and gather details. **STOP here and wait for confirmation — do not write files or create issues yet.**
 
 3. **Checkpoint 2 — Execute confirmed Maintenance flow (STOP & wait)**
    - **Flow A — Production Incident / `priority:P0` Hotfix:**
-     1. Log or inspect the confirmed incident on GitHub (`type:bug,stage:maintenance,priority:P0`).
+     1. Log or inspect the confirmed incident on GitHub (Issue Type `Bug`, `--label "priority:P0,status:backlog"`).
      2. Check whether a Sprint Milestone is actively open (`wip_limit` and mid-sprint scope protection apply): if active, swap out an unstarted sprint issue of equal/greater points (`gh issue edit <old> --remove-milestone`) or confirm an explicit developer override before adding `status:in-progress`.
-     3. Fix the root cause, verify a regression test passes, close the issue per DoD (`status:in-progress,status:in-review,blocked` stripped), and append a summary row to **Incident Log Summary** in `lifecycle/maintenance.md`.
+     3. Fix the root cause, verify a regression test passes, close the issue per DoD (`status:in-progress,status:in-review` stripped), and append a summary row to **Incident Log Summary** in `lifecycle/maintenance.md`.
      4. **STOP** and ask before handing off to `agile-release` in the next turn to ship a patch release (`vX.Y.Z+1`).
    - **Flow B — Routine Health, Security & Upkeep Check:**
      1. Review health checks, logs, backups, and dependency updates in `lifecycle/maintenance.md` (creating it from [maintenance-template.md](./resources/maintenance-template.md) if absent).
-     2. Create only developer-approved non-urgent upkeep tasks as unmilestoned `stage:maintenance` + `status:backlog` GitHub Issues (`gh issue create ...`).
+     2. Create only developer-approved non-urgent upkeep tasks as unmilestoned `status:backlog` GitHub Issues (Issue Type `Task`, `gh issue create ...`).
    - **Flow C — Lifecycle Branching Assessment:**
      Summarize readiness to either start a new Iteration cycle (`3. Iteration`) or move to End-of-Life (`6. Retirement`) and **STOP** for explicit decision confirmation before editing `<project>/lifecycle/status.md`.
 

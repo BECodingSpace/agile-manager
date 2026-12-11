@@ -2,7 +2,7 @@
 
 > **Lifecycle Stage:** `1. Concept` | **Status:** Draft | **Tracker:** [status.md](../status.md)
 
-> **Note:** Optional for small/solo projects. Use this log when technical, architectural, or market unknowns need timeboxed investigation before committing to Stage 2 (Inception). Any unresolved spikes can be promoted to `type:spike` GitHub Issues when configuring the issue tracker in **Stage 2: Inception** (`agile-inception`).
+> **Note:** Optional for small/solo projects. Use this log when technical, architectural, or market unknowns need timeboxed investigation before committing to Stage 2 (Inception). Any unresolved spikes can be promoted to GitHub Issues (Issue Type: `Task`, prefixed with `[Spike]:`) when configuring the issue tracker in **Stage 2: Inception** (`agile-inception`).
 
 ## Spike Log
 

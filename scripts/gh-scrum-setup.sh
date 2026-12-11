@@ -8,7 +8,7 @@ usage() {
   cat <<'EOF'
 Usage: gh-scrum-setup.sh [--repo OWNER/REPO] [--dry-run] [-h|--help]
 
-Idempotently creates or updates all Solo Scrum and 6-stage Agile Lifecycle labels
+Idempotently creates or updates all Solo Scrum labels
 on a GitHub repository using `gh label create --force`.
 
 Options:
@@ -78,31 +78,6 @@ LABELS=(
   "priority:P1|D93F0B|High priority"
   "priority:P2|FBCA04|Normal / medium priority"
   "priority:P3|C2E0C6|Low / nice-to-have priority"
-
-  # Type (mutually exclusive)
-  "type:story|0075CA|User-facing feature or capability"
-  "type:bug|D73A4A|Defect or broken behavior"
-  "type:chore|BFDADC|Maintenance, refactoring, or infrastructure task"
-  "type:spike|5319E7|Timeboxed technical research or investigation"
-
-  # Story Points (mutually exclusive)
-  "pts:1|E6F4EA|1 story point (trivial / < 2h)"
-  "pts:2|CEEAD6|2 story points (small / half day)"
-  "pts:3|A8DAB5|3 story points (medium / ~1 day)"
-  "pts:5|5BB974|5 story points (large / 2-3 days)"
-  "pts:8|1E8E3E|8 story points (very large / max sprintable size)"
-
-  # Flags (additive)
-  "blocked|E11D48|Work is blocked by an external dependency or unresolved question"
-  "carryover|F97316|Carried over from a previous sprint"
-
-  # Lifecycle Stage (optional, mutually exclusive)
-  "stage:concept|C5DEF5|Stage 1 (Concept): ideation, discovery, feasibility, or product vision"
-  "stage:inception|BFD4F2|Stage 2 (Inception): architecture, setup, scaffolding, or MVP seeding"
-  "stage:iteration|1D76DB|Stage 3 (Iteration): sprint delivery work (optional when milestoned)"
-  "stage:release|0E8A16|Stage 4 (Release): QA hardening, packaging, docs, or deployment"
-  "stage:maintenance|FBCA04|Stage 5 (Maintenance): production ops, monitoring, hotfixes, or upkeep"
-  "stage:retirement|6E7781|Stage 6 (Retirement): deprecation, migration, decommissioning, or archival"
 )
 
 for entry in "${LABELS[@]}"; do
@@ -123,5 +98,5 @@ done
 if [[ "$DRY_RUN" == true ]]; then
   echo "# Dry run complete: ${#LABELS[@]} labels printed."
 else
-  echo "Provisioned ${#LABELS[@]} Solo Scrum & Agile Lifecycle labels successfully."
+  echo "Provisioned ${#LABELS[@]} Solo Scrum labels successfully."
 fi

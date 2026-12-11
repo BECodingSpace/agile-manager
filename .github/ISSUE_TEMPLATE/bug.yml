@@ -1,8 +1,8 @@
 name: Bug Report
 description: Defect or unexpected behavior
 title: "[Bug]: "
+type: "Bug"
 labels:
-  - "type:bug"
   - "status:backlog"
 body:
   - type: textarea

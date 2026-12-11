@@ -1,15 +1,15 @@
 name: Chore / Spike
 description: Technical debt, tooling, refactor, or timeboxed research spike
 title: "[Chore]: "
+type: "Task"
 labels:
-  - "type:chore"
   - "status:backlog"
 body:
   - type: dropdown
     id: kind
     attributes:
       label: Kind
-      description: "If selecting Spike, replace the `type:chore` label with `type:spike`."
+      description: "Use [Spike]: in the title if selecting Spike (Issue Type stays Task)."
       options:
         - Chore
         - Spike (timeboxed research)

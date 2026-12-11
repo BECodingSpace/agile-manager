@@ -1,8 +1,8 @@
 name: User Story
 description: New feature or user-facing capability
 title: "[Story]: "
+type: "Story"
 labels:
-  - "type:story"
   - "status:backlog"
 body:
   - type: textarea

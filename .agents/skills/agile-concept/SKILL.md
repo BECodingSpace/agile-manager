@@ -19,7 +19,7 @@ Clarifies *what* is worth building, *who* it is for, and *how large* the Stage 1
    - Identify the target project repository and check `<project>/lifecycle/status.md` (if present — never read or write project lifecycle status inside `agile-manager`) and what files (if any) already exist in `<project>/lifecycle/concept/`.
    - Do **not** run `gh issue` commands or create GitHub Issues during Stage 1 — configuring the issue tracker happens in **Stage 2: Inception** (`agile-inception`).
 
-2. **Checkpoint 1 — Vision, Scope & Right-Sized Artifact Plan (STOP & wait)**
+2. **Vision, Scope & Right-Sized Artifact Plan (STOP & wait)**
    - **1a. Project Discovery (plain text):** Ask concise questions to understand the project before proposing files:
      1. What is the problem?
      2. What do you want to solve?
@@ -34,7 +34,7 @@ Clarifies *what* is worth building, *who* it is for, and *how large* the Stage 1
    - **Out of scope for Stage 1:** Configuring the issue tracker (GitHub Issues & labels), architecture & ADRs, Sprint Milestones, or later-stage deliverables (deferred to **Stage 2: Inception** and beyond).
    - **STOP here and wait** for the user to confirm, add, remove, or reorder the session artifacts before drafting anything.
 
-3. **Checkpoint 2 — Iterative One-at-a-Time Artifact Creation Loop (STOP at each step)**
+3. **Artifact Creation - Iterative One-at-a-Time Loop (STOP at each step)**
    Work through the confirmed session artifacts **strictly one document at a time** — never create or edit multiple artifacts in a single turn. For the current artifact:
    1. **Ask:** Lay out concisely what information is needed from the user to produce `lifecycle/concept/<artifact>.md` (guided by its modular template below). **STOP and wait for their answers.**
    2. **Clarify:** If any answer contains ambiguity, gaps, or uncertainty, ask targeted clarifying follow-up questions before drafting (never silently guess or invent requirements). **STOP and wait.**
@@ -42,7 +42,7 @@ Clarifies *what* is worth building, *who* it is for, and *how large* the Stage 1
    4. **Refine & advance:** Apply any requested edits until the user confirms they are satisfied with the document. Only then move to the next artifact in the list and repeat from step 1.
    *(When `feasibility-spikes.md` or `go-no-go.md` is included for medium/large projects, handle it inside this exact same one-at-a-time loop in `lifecycle/concept/` without creating GitHub Issues.)*
 
-4. **Checkpoint 3 — Project Summary, Final Q&A & Session Handoff (STOP & wait)**
+4. **Project Summary, Final Q&A & Session Handoff (STOP & wait)**
    - Once all scoped artifacts in `<project>/lifecycle/concept/` are approved, give a concise summary of what you understand the user's project is about based on everything created in the session.
    - Ask if the user has any other questions about what was made today (and ask whether to initialize/update `<project>/lifecycle/status.md` from `.agents/skills/agile-lifecycle/resources/status-template.md` if absent to record Stage 1 readiness for `2. Inception`; only create or edit `<project>/lifecycle/status.md` if explicitly confirmed, and never inside `agile-manager`).
    - Once the user has no further questions, end the session cleanly and tell them they can start the next stage (**Stage 2: Inception** / `agile-inception`) in a new conversation.

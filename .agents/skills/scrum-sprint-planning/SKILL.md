@@ -37,16 +37,14 @@ Creates the next Sprint Milestone on GitHub, selects `status:ready` issues align
      --json number,title,labels | jq -r '
        .[] |
        ([.labels[].name | select(startswith("priority:"))][0] // "priority:none") as $pri |
-       ([.labels[].name | select(startswith("pts:"))][0] // "pts:?") as $pts |
-       ([.labels[].name | select(. == "carryover")][0] // "") as $carry |
-       "\($pri)\t#\(.number)\t\($pts)\t\($carry)\t\(.title)"
+       "\($pri)\t#\(.number)\t\(.title)"
      ' | sort
    ```
-   If any candidate issue is missing `pts:*` or Acceptance Criteria, pause to refine it via `scrum-backlog-grooming` before pulling it into the sprint.
+   Verify each candidate issue has its GitHub **"Type"** and **"Estimate"** (`<= 8`) fields set and Acceptance Criteria checked; if not, refine it via `scrum-backlog-grooming` before pulling it into the sprint.
 
 5. **Define the Sprint Goal and select issues**
    - Collaborate with the developer to craft a concise, single-sentence **Sprint Goal**.
-   - Select `status:ready` issues (prioritizing `carryover` and `priority:P0`/`P1` items aligned with the goal) up to the target capacity.
+   - Select `status:ready` issues (prioritizing carried-over items noted in the previous sprint retro and `priority:P0`/`P1` items aligned with the goal) up to the target capacity using their GitHub **"Estimate"** values.
    - If committed points exceed **110%** of target capacity, explicitly warn against over-commitment and confirm before proceeding.
 
 6. **Determine Sprint number and dates**
@@ -70,18 +68,17 @@ Capacity: <target> pts"
    ```bash
    gh issue edit <issue-number> --milestone "Sprint N"
    ```
-   If `carryover` issues still carry `status:in-progress` from before, keep or confirm their status against `wip_limit`.
+   If carried-over issues still carry `status:in-progress` from before, keep or confirm their status against `wip_limit`.
 
 8. **Initialize the sprint check-in log**
    Create `scrum/checkins/sprint-NNN.md` (3-digit zero-padded, e.g., `sprint-001.md`) using [checkin-log-template.md](./resources/checkin-log-template.md), filling in Sprint title, Milestone number, dates, Sprint Goal, capacity vs. committed points, and active retro experiment.
 
 9. **Verify sprint state**
-   Confirm all selected issues appear in the Milestone and sum their points:
+   Confirm all selected issues appear in the Milestone and sum their GitHub **"Estimate"** values against the sprint capacity:
    ```bash
    gh issue list --state open --milestone "Sprint N" --limit 100 \
-     --json number,title,labels | jq '{
+     --json number,title | jq '{
        count: length,
-       committed_pts: ([.[].labels[].name | select(startswith("pts:")) | ltrimstr("pts:") | tonumber] | add // 0),
        issues: [.[] | {number, title}]
      }'
    ```

@@ -1,9 +1,8 @@
 name: Release Checklist
 description: Stage 4 release readiness, hardening, and deployment tracking
 title: "[Release]: v"
+type: "Task"
 labels:
-  - "type:chore"
-  - "stage:release"
   - "status:backlog"
 body:
   - type: input

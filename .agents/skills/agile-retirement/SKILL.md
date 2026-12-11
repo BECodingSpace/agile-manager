@@ -24,22 +24,23 @@ Decommissions a mature or superseded project cleanly: ensures data is exported, 
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present open work findings and a short overview before editing anything:
    - **Local files in scope:** `<project>/lifecycle/retirement.md` (created from [retirement-template.md](./resources/retirement-template.md) if absent), EOL banner in `README.md`, and `<project>/lifecycle/status.md` (at gate close)
-   - **GitHub updates in scope:** Approved `stage:retirement` teardown issues; `gh repo archive` (only after explicit confirmation)
+   - **GitHub updates in scope:** Approved `[Retirement]:` teardown issues; `gh repo archive` (only after explicit confirmation)
    - **Out of scope today:** New feature work or active sprints
    Confirm scope and ask for the EOL trigger, final supported version (`vX.Y.Z`), and target sunset/archive date. **STOP here and wait for confirmation — do not write files yet.**
 
 3. **Checkpoint 2 — Draft `lifecycle/retirement.md` & propose teardown issues (STOP & wait)**
    - Using [retirement-template.md](./resources/retirement-template.md) (if creating for the first time), write/update `lifecycle/retirement.md` with the developer's EOL rationale and deprecation timeline.
-   - Propose concrete migration, backup, credential revocation, and hosting teardown tasks as `stage:retirement` GitHub Issues.
+   - Propose concrete migration, backup, credential revocation, and hosting teardown tasks as `[Retirement]:` GitHub Issues (Issue Type `Task`).
    **STOP and wait for confirmation** before creating GitHub Issues or updating `README.md`.
 
 4. **Checkpoint 3 — Create approved teardown issues & verify prerequisites (STOP & wait)**
    Create only developer-approved teardown issues:
    ```bash
    gh issue create --title "[Retirement]: <migration or teardown task>" \
-     --label "type:chore,stage:retirement,priority:P1,status:backlog"
+     --label "priority:P1,status:backlog"
    ```
-   Once teardown work completes, verify all `stage:retirement` issues and open Milestones are closed and backups/migrations are confirmed in `lifecycle/retirement.md`. **STOP and wait for explicit archival confirmation** before editing `README.md` or archiving the repository.
+   (Set Issue Type to `Task`.)
+   Once teardown work completes, verify all `[Retirement]:` issues and open Milestones are closed and backups/migrations are confirmed in `lifecycle/retirement.md`. **STOP and wait for explicit archival confirmation** before editing `README.md` or archiving the repository.
 
 5. **Checkpoint 4 — Final Archival (only if confirmed)**
    - Add an **Archived / End-of-Life** notice to `README.md` (with replacement links if any) and record final lessons learned in `lifecycle/retirement.md`.

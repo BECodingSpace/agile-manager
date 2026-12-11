@@ -1,9 +1,8 @@
 name: Production Incident / Hotfix
 description: Stage 5 production outage, regression, or urgent hotfix
 title: "[Incident]: "
+type: "Bug"
 labels:
-  - "type:bug"
-  - "stage:maintenance"
   - "priority:P0"
   - "status:backlog"
 body:

@@ -46,12 +46,12 @@ Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/
 
 ### Stage 5: Maintenance
 - [ ] Production health checks, monitoring, and backup/rollback runbook active in `lifecycle/maintenance.md`
-- [ ] Open `stage:maintenance` incidents/bugs triaged and patch releases shipped as needed
+- [ ] Open maintenance incidents/bugs triaged and patch releases shipped as needed
 - [ ] Explicit cycle decision made: start next `3. Iteration` cycle OR transition to `6. Retirement`
 
 ### Stage 6: Retirement
 - [ ] End-of-life rationale and deprecation timeline documented in `lifecycle/retirement.md`
-- [ ] All `stage:retirement` migration, backup, and teardown GitHub Issues completed and closed
+- [ ] All `[Retirement]:` migration, backup, and teardown GitHub Issues completed and closed
 - [ ] Final post-mortem / lessons learned recorded and repository archived (if confirmed)
 
 ## Phase Transition History

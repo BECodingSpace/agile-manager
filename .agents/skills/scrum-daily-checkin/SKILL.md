@@ -21,14 +21,14 @@ Provides a quick, context-rich daily standup using live GitHub Milestone state a
    If no open Milestone exists, let the user know there is no active sprint and offer to run `scrum-sprint-planning`.
 
 2. **Fetch sprint issues and local Git context**
-   Query all issues (open and closed) in the active Milestone and summarize points and WIP:
+   Query all issues (open and closed) in the active Milestone and summarize WIP and statuses (use GitHub **"Estimate"** values for sprint points):
    ```bash
    gh issue list --state all --milestone "Sprint N" --limit 100 \
      --json number,title,state,labels | jq '{
-       committed_pts: ([.[].labels[].name | select(startswith("pts:")) | ltrimstr("pts:") | tonumber] | add // 0),
-       completed_pts: ([.[] | select(.state == "CLOSED") | .labels[].name | select(startswith("pts:")) | ltrimstr("pts:") | tonumber] | add // 0),
+       total_issues: length,
+       closed_issues: ([.[] | select(.state == "CLOSED")] | length),
        in_progress: [.[] | select(.state == "OPEN" and ([.labels[].name] | index("status:in-progress"))) | {number, title}],
-       blocked: [.[] | select(.state == "OPEN" and ([.labels[].name] | index("blocked"))) | {number, title}],
+       in_review: [.[] | select(.state == "OPEN" and ([.labels[].name] | index("status:in-review"))) | {number, title}],
        ready: [.[] | select(.state == "OPEN" and ([.labels[].name] | index("status:ready"))) | {number, title}]
      }'
    ```
@@ -42,7 +42,7 @@ Provides a quick, context-rich daily standup using live GitHub Milestone state a
    Share a 3-line summary before asking questions:
    - **Sprint & Day:** `Sprint N` — Day X of Y (or days remaining until `due_on`)
    - **Points:** `<completed_pts>/<committed_pts> pts` closed (`<pct>%`)
-   - **WIP & Blockers:** `<in_progress_count>/<wip_limit>` in progress (`#...`); `<blocked_count>` blocked
+   - **WIP & Blockers:** `<in_progress_count>/<wip_limit>` in progress (`#...`); `<blocker notes or None>`
 
 4. **Run the 3-part solo standup**
    Pre-fill observations from recent commits/PRs so the developer only confirms or adjusts:
@@ -52,9 +52,9 @@ Provides a quick, context-rich daily standup using live GitHub Milestone state a
 
 5. **Apply GitHub updates (with guardrails)**
    - **WIP limit check:** Before adding `status:in-progress` to an issue, verify current open `status:in-progress` count is `< wip_limit`. If already at limit, ask the developer to finish/pause an active issue or explicitly confirm overriding the limit.
-   - **Label hygiene:** Remove the previous `status:*` label whenever moving an issue (`gh issue edit <N> --remove-label "status:ready" --add-label "status:in-progress"`). Add/remove `blocked` as needed.
+   - **Label hygiene:** Remove the previous `status:*` label whenever moving an issue (`gh issue edit <N> --remove-label "status:ready" --add-label "status:in-progress"`). Record any blockers in issue comments and the check-in log.
    - **Mid-sprint discoveries:** Log new unplanned work as an **unmilestoned** `status:inbox` issue (`gh issue create --title "..." --label "status:inbox"`). Only add to the active Milestone if explicitly swapping out an unstarted issue of equal or greater points.
-   - **Closing completed work:** Only close an issue (`gh issue close <N>`) after verifying Acceptance Criteria and DoD; strip `status:in-progress,status:in-review,blocked` on close.
+   - **Closing completed work:** Only close an issue (`gh issue close <N>`) after verifying Acceptance Criteria and DoD; strip `status:in-progress,status:in-review` on close.
 
 6. **Flag pacing risks proactively**
    Alert the developer if:

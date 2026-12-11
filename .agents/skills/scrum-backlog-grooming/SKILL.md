@@ -26,7 +26,7 @@ Refines, estimates, splits, and prioritizes unmilestoned GitHub Issues so upcomi
        "#\(.number)\t[\($lbls)]\t\(.title)"
      '
    ```
-   Summarize the backlog grouped by `status:ready`, `status:backlog`, `status:inbox`, and **unlabeled/incomplete** items (missing `type:*`, `priority:*`, or `pts:*`), including total `status:ready` points.
+   Summarize the backlog grouped by `status:ready`, `status:backlog`, `status:inbox`, and **unlabeled/incomplete** items (missing `priority:*` or built-in Issue Type/Estimate).
 
 3. **Capture new items (if requested)**
    Create new issues directly on GitHub rather than local Markdown files. For raw unrefined ideas:
@@ -39,8 +39,8 @@ Refines, estimates, splits, and prioritizes unmilestoned GitHub Issues so upcomi
    Work through `status:inbox` and `status:backlog` items with the developer:
    - Clarify user value, edge cases, and non-goals.
    - Write concrete, checkable **Acceptance Criteria** (`- [ ] ...`) in the issue body (`gh issue edit <N> --body-file ...`).
-   - Assign `type:*` (`type:story`, `type:bug`, `type:chore`, or `type:spike`) and `priority:P0..P3`.
-   - Consult [estimation-guide.md](./references/estimation-guide.md) to agree on story points (`pts:1`, `pts:2`, `pts:3`, `pts:5`, or `pts:8`).
+   - Set GitHub Issues' built-in **"Type"** field (`Epic`, `Feature`, `Story`, `Task`, or `Bug`; use `Task` with `[Spike]:` prefix for timeboxed spikes) and assign `priority:P0..P3`.
+   - Consult [estimation-guide.md](./references/estimation-guide.md) to agree on story points (`1`, `2`, `3`, `5`, or `8`) and record the value in GitHub Issues' built-in **"Estimate"** field.
    - **Enforce splitting:** If an item is estimated above `8` points (or mixes unrelated deliverables), split it into 2+ smaller independent issues before marking any of them `status:ready`. Optionally link them as sub-issues (`gh issue edit <parent> --add-sub-issue <child1>,<child2>`) or close the oversized umbrella issue after creating its children.
 
 5. **Update labels cleanly**
@@ -48,11 +48,11 @@ Refines, estimates, splits, and prioritizes unmilestoned GitHub Issues so upcomi
    ```bash
    gh issue edit <N> \
      --remove-label "status:inbox,status:backlog" \
-     --add-label "type:story,priority:P1,pts:3,status:ready"
+     --add-label "priority:P1,status:ready"
    ```
 
 6. **Validate Definition of Ready**
-   Re-query `status:ready` backlog issues and verify each has exactly one `status:*`, `priority:*`, `type:*`, and `pts:*` label:
+   Re-query `status:ready` backlog issues and verify each has exactly one `status:*` and one `priority:*` label (and verify the GitHub **"Type"** and **"Estimate"** `<= 8` fields are set):
    ```bash
    gh issue list --state open --label "status:ready" --search "no:milestone" --limit 100 \
      --json number,title,labels | jq '
@@ -60,9 +60,7 @@ Refines, estimates, splits, and prioritizes unmilestoned GitHub Issues so upcomi
          number,
          title,
          status: [.labels[].name | select(startswith("status:"))],
-         priority: [.labels[].name | select(startswith("priority:"))],
-         type: [.labels[].name | select(startswith("type:"))],
-         pts: [.labels[].name | select(startswith("pts:"))]
+         priority: [.labels[].name | select(startswith("priority:"))]
        })
      '
    ```

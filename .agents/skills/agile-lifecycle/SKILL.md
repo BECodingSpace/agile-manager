@@ -3,7 +3,7 @@ name: agile-lifecycle
 description: >-
   Navigates and audits the 6-stage Agile Development Lifecycle (Concept,
   Inception, Iteration, Release, Maintenance, Retirement) alongside GitHub
-  Milestones, Releases, and stage-labeled Issues. Use when the user asks for
+  Milestones, Releases, and open Issues. Use when the user asks for
   overall project lifecycle status, wants to advance or switch lifecycle
   stages, or checks stage exit gates.
 ---
@@ -19,27 +19,27 @@ Provides a unified view across all 6 stages of the Classic Agile Development Lif
 | **1. Concept** | `agile-concept` | `lifecycle/concept/*` *(JIT modular artifacts; spikes & Go/No-Go optional by complexity)* |
 | **2. Inception** | `agile-inception` | `lifecycle/inception.md` *(JIT)*, `lifecycle/adrs/`, MVP `status:ready` issues |
 | **3. Iteration** | `scrum-backlog-grooming`, `scrum-sprint-planning`, `scrum-daily-checkin`, `scrum-sprint-review-retro` | Active Sprint Milestone, `scrum/checkins/`, `scrum/velocity.md`, `scrum/retros/` |
-| **4. Release** | `agile-release` | `lifecycle/releases/vX.Y.Z.md` *(JIT)*, `stage:release` issues, GitHub Release |
-| **5. Maintenance** | `agile-maintenance` | `lifecycle/maintenance.md` *(JIT)*, `stage:maintenance` incidents/upkeep, patch releases |
-| **6. Retirement** | `agile-retirement` | `lifecycle/retirement.md` *(JIT)*, `stage:retirement` issues, repo archival |
+| **4. Release** | `agile-release` | `lifecycle/releases/vX.Y.Z.md` *(JIT)*, release checklist issues, GitHub Release |
+| **5. Maintenance** | `agile-maintenance` | `lifecycle/maintenance.md` *(JIT)*, maintenance incidents/upkeep, patch releases |
+| **6. Retirement** | `agile-retirement` | `lifecycle/retirement.md` *(JIT)*, `[Retirement]:` teardown issues, repo archival |
 
 ## Procedure
 
 1. **Read-only lifecycle and Scrum check (do not modify files)**
    - Identify the target project repository and read `<project>/lifecycle/status.md` (`current_stage`, `target_release`, `active_cycle`, exit checklists, transition history). Never read or write project lifecycle status inside `agile-manager`. If `<project>/lifecycle/status.md` does not exist yet, note that lifecycle tracking is not yet initialized for that project (offer to initialize it from [status-template.md](./resources/status-template.md) upon confirmation).
-   - Read `scrum/config.md` (`stage:*` label taxonomy and Solo Scrum parameters).
+   - Read `scrum/config.md` (label taxonomy and Solo Scrum parameters).
 
 2. **Inspect live GitHub signals**
-   Query open Sprint Milestones, recent GitHub Releases, and open `stage:*` issues:
+   Query open Sprint Milestones, recent GitHub Releases, and open issues:
    ```bash
    gh api 'repos/{owner}/{repo}/milestones?state=open' \
      --jq '[.[] | {number, title, due_on, open_issues, closed_issues}]'
    gh release list --limit 5
    gh issue list --state open --limit 100 --json number,title,labels | jq -r '
      .[] |
-     ([.labels[].name | select(startswith("stage:"))][0] // "stage:none") as $stg |
-     select($stg != "stage:none") |
-     "\($stg)\t#\(.number)\t\(.title)"
+     ([.labels[].name | select(startswith("status:"))][0] // "status:none") as $sts |
+     ([.labels[].name | select(startswith("priority:"))][0] // "priority:none") as $pri |
+     "\($pri)\t\($sts)\t#\(.number)\t\(.title)"
    ' | sort
    ```
 
@@ -48,7 +48,7 @@ Provides a unified view across all 6 stages of the Classic Agile Development Lif
    - **Current Stage & Cycle:** e.g., `1. Concept` (Cycle 1, target `v0.1.0`)
    - **Exit Gate Progress:** `<checked>/<total>` criteria met for the active stage
    - **Active Sprint Milestone / Latest Release:** current Sprint N (if in Stage 3) and most recent GitHub Release tag
-   - **Open Stage Issues:** counts grouped by `stage:*`
+   - **Open Issues:** counts grouped by `priority:*` / `status:*` (and Issue Type)
    If the user only asked for status or next steps, stop here and suggest the matching skill.
 
 4. **Checkpoint 1 — Stage-Gate Audit & Transition Preview (STOP & wait)**

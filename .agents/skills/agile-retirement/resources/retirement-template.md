@@ -20,7 +20,7 @@ Safely sunset the project or release line: migrate users/data, clean up secrets 
 | Read-only / migration window | | Pending | |
 | Final teardown & GitHub repo archive | | Pending | |
 
-> Track concrete retirement work items as GitHub Issues labeled `type:chore,stage:retirement`.
+> Track concrete retirement work items as GitHub Issues with Issue Type `Task` (and `[Retirement]:` title prefix).
 
 ## User & Data Migration Checklist
 
@@ -36,7 +36,7 @@ Safely sunset the project or release line: migrate users/data, clean up secrets 
 
 ## Repository Archival Checklist
 
-- [ ] Close all remaining open Sprint Milestones and `stage:retirement` GitHub Issues
+- [ ] Close all remaining open Sprint Milestones and `[Retirement]:` GitHub Issues
 - [ ] Update [README.md](../README.md) with an **Archived / End-of-Life** banner and replacement links
 - [ ] Tag final state (if applicable) and run `gh repo archive` (only with explicit developer confirmation)
 

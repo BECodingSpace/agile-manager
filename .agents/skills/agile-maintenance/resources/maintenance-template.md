@@ -25,12 +25,12 @@ Keep shipped releases healthy, handle production incidents cleanly, and schedule
 
 ## Support & Maintenance Cadence
 
-- **Weekly / Bi-weekly:** Check open `stage:maintenance` issues, CI status, and error logs.
-- **Monthly:** Review dependency updates, security advisories, and technical debt items; log non-urgent work as unmilestoned `stage:maintenance` + `status:backlog` GitHub Issues.
+- **Weekly / Bi-weekly:** Check open maintenance issues (Issue Type `Bug` / upkeep `Task`), CI status, and error logs.
+- **Monthly:** Review dependency updates, security advisories, and technical debt items; log non-urgent work as unmilestoned `status:backlog` GitHub Issues (Issue Type `Task`).
 
 ## Hotfix Policy (`priority:P0`)
 
-1. Capture urgent production defects using the **Production Incident / Hotfix** GitHub Issue template (`type:bug,stage:maintenance,priority:P0`).
+1. Capture urgent production defects using the **Production Incident / Hotfix** GitHub Issue template (Issue Type `Bug`, `priority:P0`).
 2. If a Sprint Milestone is actively open, follow the [AGENTS.md](../AGENTS.md) mid-sprint swap rule (or explicitly log a WIP/scope override).
 3. Fix root cause + add a regression test, verify DoD, and ship a patch release (`vX.Y.Z+1`) via `agile-release`.
 4. Record the resolved incident summary below.

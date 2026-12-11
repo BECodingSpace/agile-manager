@@ -30,25 +30,25 @@ Completes the active sprint cleanly: verifies Done work, routes unfinished issue
 
 3. **Sprint Review (Definition of Done audit)**
    Walk through each issue in `"Sprint N"` with the developer:
-   - **Already closed:** Confirm its Acceptance Criteria checkboxes and DoD are complete; strip any lingering `status:in-progress`, `status:in-review`, or `blocked` labels if needed.
+   - **Already closed:** Confirm its Acceptance Criteria checkboxes and DoD are complete; strip any lingering `status:in-progress` or `status:in-review` labels if needed.
    - **Open & actually complete:** Verify each Acceptance Criterion and the `scrum/config.md` DoD checklist, then close cleanly:
      ```bash
-     gh issue edit <N> --remove-label "status:in-progress,status:in-review,blocked"
+     gh issue edit <N> --remove-label "status:in-progress,status:in-review"
      gh issue close <N> --comment "Completed in Sprint N (DoD verified)."
      ```
    - **Open & incomplete:** Never grant partial story points. Decide with the developer per issue:
-     - **Carry over to next sprint:** Add `carryover` label (`gh issue edit <N> --add-label "carryover"`), remove from the closing milestone (`gh issue edit <N> --remove-milestone`), ensure status is `status:ready` (or note what remains in a comment so it can be pulled into next Sprint Planning).
+     - **Carry over to next sprint:** Remove from the closing milestone (`gh issue edit <N> --remove-milestone`), ensure status is `status:ready` (stripping `status:in-progress`/`status:in-review` if needed), and note what remains in a comment + `scrum/retros/sprint-NNN-retro.md` so it is prioritized in next Sprint Planning.
      - **Return to backlog:** Remove from milestone and reset to `status:backlog` or `status:ready`:
        ```bash
        gh issue edit <N> --remove-milestone \
-         --remove-label "status:in-progress,status:in-review,blocked" \
+         --remove-label "status:in-progress,status:in-review" \
          --add-label "status:backlog"
        gh issue comment <N> --body "Deferred from Sprint N. Remaining work: <details>."
        ```
 
 4. **Calculate velocity and update `scrum/velocity.md`**
-   - **Committed Pts:** Sum `pts:*` across all issues committed to `"Sprint N"` (note any mid-sprint swaps in the Notes column).
-   - **Completed Pts:** Sum `pts:*` strictly across issues that are **closed** and passed DoD.
+   - **Committed Pts:** Sum GitHub Issues **"Estimate"** values across all issues committed to `"Sprint N"` (note any mid-sprint swaps in the Notes column).
+   - **Completed Pts:** Sum GitHub Issues **"Estimate"** values strictly across issues that are **closed** and passed DoD.
    - **Completion %:** `round(completed / committed * 100)`.
    - Recompute **Completed Sprints**, **Rolling 3-Sprint Average Velocity** (mean of the latest up-to-3 sprints' Completed Pts), and **Average Completion Rate** in `scrum/velocity.md`, and append the new sprint row.
 

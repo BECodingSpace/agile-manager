@@ -61,9 +61,8 @@ Always read [scrum/config.md](./scrum/config.md) and the target project's `<proj
    - **Interview before writing:** Gather inputs in chat first (and clarify any uncertainty) before modifying `lifecycle/*.md`, `lifecycle/concept/*.md`, `scrum/*.md`, or GitHub Issues.
    - **One checkpoint / artifact per turn:** Never chain discovery Q&A, multiple deliverable creations, GitHub Issue creation, and stage-gate transitions (`<project>/lifecycle/status.md`) in a single autonomous pass. In **Stage 1: Concept**, draft and review scoped artifacts strictly one document at a time.
 2. **Label Hygiene (Mutually Exclusive Groups):**
-   - `status:*`, `priority:*`, `pts:*`, `type:*`, and optional `stage:*` are mutually exclusive label groups. Whenever changing a label in one of these groups, remove any existing label from that group in the same edit:
+   - `status:*` and `priority:*` are mutually exclusive label groups. Whenever changing a label in one of these groups, remove any existing label from that group in the same edit:
      `gh issue edit <N> --remove-label "<old>" --add-label "<new>"`
-   - `blocked` and `carryover` are additive flags.
 3. **WIP Limit Enforcement:**
    - Before adding `status:in-progress` to an issue, check currently open issues in the active Milestone with `status:in-progress`.
    - If the count is already at or above `wip_limit` (default `2`), stop, warn the developer, and require either finishing/pausing an existing `status:in-progress` issue or explicit developer confirmation to override.
@@ -71,15 +70,15 @@ Always read [scrum/config.md](./scrum/config.md) and the target project's `<proj
    - Default newly discovered ideas, bugs, or nice-to-haves during an active sprint to an **unmilestoned** GitHub Issue labeled `status:inbox` (or `status:backlog`).
    - Only add a new issue to the active Sprint Milestone if the developer explicitly treats it as an urgent swap and removes an unstarted issue of equal or greater points from the Milestone (`gh issue edit <old> --remove-milestone`).
 5. **Definition of Ready (DoR) Gate:**
-   - Never pull an issue into a Sprint Milestone unless it is labeled `status:ready`, has clear testable Acceptance Criteria, and carries a `pts:*` label of `8` or less (`pts:1`, `pts:2`, `pts:3`, `pts:5`, `pts:8`). Anything larger must be split first.
+   - Never pull an issue into a Sprint Milestone unless it is labeled `status:ready`, has clear testable Acceptance Criteria, and has a GitHub Issues "Estimate" field value of `8` or less (`1`, `2`, `3`, `5`, or `8`). Anything larger must be split first.
 6. **Definition of Done (DoD) Gate:**
    - Never close a sprint issue (`gh issue close`) until its Acceptance Criteria checkboxes and the [scrum/config.md](./scrum/config.md) DoD checks are verified.
-   - When closing an issue, remove transient workflow labels (`status:in-progress`, `status:in-review`, `blocked`) so open-label queries remain clean.
+   - When closing an issue, remove transient workflow labels (`status:in-progress`, `status:in-review`) so open-label queries remain clean.
 7. **Lifecycle Stage-Gate Discipline:**
    - Read `<project>/lifecycle/status.md` before transitioning stages (never track project status inside `agile-manager`); if absent, initialize it from [status-template.md](./.agents/skills/agile-lifecycle/resources/status-template.md) only with explicit developer confirmation. Audit all exit criteria checkboxes for the current stage and require explicit developer confirmation before skipping any gate.
    - Never publish a GitHub Release (`gh release create`), push release tags, or archive a repository (`gh repo archive`) without explicit developer confirmation.
 8. **Stage 5 Hotfix Rule (`priority:P0`):**
-   - Urgent production incidents (`type:bug`, `stage:maintenance`, `priority:P0`) may bypass normal backlog grooming.
+   - Urgent production incidents (Issue Type `Bug`, `priority:P0`) may bypass normal backlog grooming.
    - If a Sprint Milestone is actively open, apply the Mid-Sprint Scope Protection swap rule (or obtain explicit developer override), fix with a regression check, ship as a patch release (`vX.Y.Z+1`) via `agile-release`, and log in `lifecycle/maintenance.md`.
 9. **Git & PR Conventions:**
    - Reference issue numbers in implementation commits (`feat: ... (#N)`, `fix: ... (#N)`) and link PRs with `Closes #N`.

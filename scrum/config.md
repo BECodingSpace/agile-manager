@@ -29,28 +29,11 @@ Provisioned idempotently via [scripts/gh-scrum-setup.sh](../scripts/gh-scrum-set
 | | `priority:P1` | High |
 | | `priority:P2` | Normal / medium |
 | | `priority:P3` | Low / nice-to-have |
-| **Type** | `type:story` | User-facing feature or capability |
-| | `type:bug` | Defect or broken behavior |
-| | `type:chore` | Maintenance, refactoring, or infrastructure task |
-| | `type:spike` | Timeboxed technical research or investigation |
-| **Story Points** | `pts:1` | Trivial (< 2 hours) |
-| | `pts:2` | Small (~half day) |
-| | `pts:3` | Medium (~1 day) |
-| | `pts:5` | Large (2–3 days) |
-| | `pts:8` | Very large (max sprintable size; consider splitting) |
-| **Stage (optional)** | `stage:concept` | Stage 1 (Concept): discovery, vision, or feasibility spike |
-| | `stage:inception` | Stage 2 (Inception): architecture, environment setup, or MVP seeding |
-| | `stage:iteration` | Stage 3 (Iteration): sprint work (optional when already in a Sprint Milestone) |
-| | `stage:release` | Stage 4 (Release): QA hardening, packaging, or deployment task |
-| | `stage:maintenance` | Stage 5 (Maintenance): ops, monitoring, upkeep, or production hotfix |
-| | `stage:retirement` | Stage 6 (Retirement): deprecation, migration, or decommissioning |
 
-### Additive Flags
+### Built-in GitHub Issue Fields (Type & Estimate)
 
-| Label | Meaning |
-| :--- | :--- |
-| `blocked` | Blocked by an external dependency or unresolved question |
-| `carryover` | Carried over from a previous sprint Milestone |
+- **Type:** Tracked in GitHub Issues' built-in **"Type"** field using `Epic`, `Feature`, `Story`, `Task`, or `Bug` (GitHub's default `Task`, `Bug`, `Feature` plus custom `Epic` and `Story`; use `Task` with a `[Chore]:` or `[Spike]:` title prefix for chores and timeboxed spikes).
+- **Estimate:** Story points (`1`, `2`, `3`, `5`, `8` on the modified Fibonacci scale) are tracked in GitHub Issues' built-in **"Estimate"** field rather than labels. Split any item estimated above `8`.
 
 ## GitHub Milestone Description Convention
 
@@ -68,16 +51,26 @@ An issue may only receive `status:ready` and enter a Sprint Milestone when all o
 
 - [ ] Clear goal or user value is described in the issue body
 - [ ] Concrete, testable Acceptance Criteria checkboxes are written
-- [ ] Estimated with one `pts:*` label (`1`, `2`, `3`, `5`, or `8`); spikes specify an explicit timebox
+- [ ] Estimated in the GitHub Issues "Estimate" field (`1`, `2`, `3`, `5`, or `8`); spikes specify an explicit timebox
 - [ ] Known dependencies or external blockers are identified (and not blocking start)
-- [ ] Assigned one `type:*` label and one `priority:P0..P3` label
+- [ ] Assigned a GitHub Issue "Type" (`Epic`, `Feature`, `Story`, `Task`, or `Bug`) and one `priority:P0..P3` label
 
 ## Definition of Done (DoD)
 
 An issue may only be closed (`gh issue close`) and counted toward sprint velocity when all of the following hold:
 
+### Core Solo Scrum Checks
 - [ ] All Acceptance Criteria checkboxes on the GitHub Issue are verified and checked off
 - [ ] Code/artifacts build cleanly and relevant automated tests or verification checks pass
 - [ ] Changes are committed cleanly referencing `#<issue>` (or merged via PR with `Closes #<issue>`)
 - [ ] Relevant documentation (`README.md`, comments, or guides) is updated if behavior changed
-- [ ] Transient workflow labels (`status:in-progress`, `status:in-review`, `blocked`) are removed on close
+- [ ] Transient workflow labels (`status:in-progress`, `status:in-review`) are removed on close
+
+### Project Quality Bar (`data-analysis-stock` — synced from `lifecycle/concept/definition-of-done.md`)
+- [ ] **Financial math & adjusted prices:** Core stock metrics, buy-and-hold baselines, and trailing stop-loss simulations use Tiingo split/dividend-adjusted OHLC prices (`adjOpen`, `adjHigh`, `adjLow`, `adjClose`) and are spot-checked against known examples
+- [ ] **Unit & ingestion tests:** Pure-Python `pytest` suites cover all metric formulas and trailing stop-loss/re-entry edge cases, plus mocked/fixture tests verifying ingestion idempotency (zero duplicate rows), proactive Tiingo rate-limit pacing, and continue-on-error logging
+- [ ] **Lint, format & CI:** `ruff` lint/format checks and GitHub Actions CI pass cleanly on push/PR before deploying to Databricks
+- [ ] **Resilient idempotent pipeline:** Ingestion handles missing data, market holidays, and API errors without halting midway, logs anomalies clearly to `bronze_ingestion_log`, respects Tiingo free-tier limits (`<= 48` symbols/batch within `50` unique symbols/hr), and persists Silver prices via idempotent `DELTA MERGE` on `(symbol, trade_date)`
+- [ ] **Power BI DirectQuery smoke check:** Manual Power BI Desktop DirectQuery smoke check verifies expected rendering across relevant granularities (sectors, ETFs, individual stocks) for UI or Gold-schema changes
+- [ ] **Docs & secrets hygiene:** Plain-language calculation formulas/assumptions, `README.md`, and Databricks scheduler / Tiingo quota / error-log operational notes are updated when behavior changes; secrets use Databricks Secrets or `.env` (`.env.example` updated, zero hardcoded credentials)
+- [ ] **Release gate (`v0.1.0`):** Dashboard and unattended Databricks Workflow are deployed on free-tier infrastructure, and 3 consecutive clean unattended scheduled runs (via temporary daily verification schedule) complete with zero unhandled errors, rate-limit hits, or duplicate records before switching back to weekly and tagging `v0.1.0`
