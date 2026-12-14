@@ -1,27 +1,23 @@
 ---
 name: scrum-sprint-planning
 description: >-
-  Plans and starts a new Scrum sprint using GitHub Milestones and ready GitHub
-  Issues. Use when the user wants to plan or start a sprint, calculate solo
-  capacity, define a Sprint Goal, create a Sprint Milestone, or select backlog
-  issues for the next sprint.
+  Plans and starts a new Scrum sprint using GitHub Project Iterations and Ready
+  issues. Use when the user wants to plan or start a sprint, calculate solo
+  capacity, define a Sprint Goal, assign an Iteration, or select backlog issues
+  for the next sprint.
 ---
 
 # Sprint Planning
 
-Creates the next Sprint Milestone on GitHub, selects `status:ready` issues aligned with a clear Sprint Goal within solo capacity, and initializes the sprint's daily check-in log.
+Selects `Ready` issues aligned with a clear Sprint Goal within solo capacity, assigns them to the target GitHub Project **Iteration** (`Sprint N`) and **Status** (`Sprint backlog`), and initializes the sprint's daily check-in log.
 
 ## Procedure
 
-1. **Ensure no previous sprint is still open**
-   ```bash
-   gh api 'repos/{owner}/{repo}/milestones?state=open' \
-     --jq '.[] | {number, title, due_on, open_issues, closed_issues}'
-   ```
-   If an open Sprint Milestone already exists, stop and ask the user whether to run `scrum-sprint-review-retro` to close it before planning the next sprint.
+1. **Ensure no previous sprint Iteration still has open unfinished items**
+   Query the project's GitHub Project (`$PROJECT_ID` from `<project>/scrum/config.md`) `Iteration` configuration and open items via `gh api graphql`. If the previous `Sprint N-1` still has open items in `Sprint backlog`, `Ready`, `In progress`, or `In review`, stop and ask the user whether to run `scrum-sprint-review-retro` to close it before planning the next sprint.
 
 2. **Load configuration, lifecycle stage, velocity, and retro experiments**
-   - Read `scrum/config.md` (`sprint_length_days`, `initial_capacity_points`, DoR).
+   - Read `<project>/scrum/config.md` (falling back to `agile-manager/scrum/config.md`) for `sprint_length_days`, `initial_capacity_points`, GitHub Project field IDs, and DoR.
    - Read the target project's `<project>/lifecycle/status.md` (never inside `agile-manager`; if absent, initialize from `.agents/skills/agile-lifecycle/resources/status-template.md` only with developer confirmation): if `current_stage` is `1. Concept` or `2. Inception`, remind the developer to confirm Inception readiness and transition `<project>/lifecycle/status.md` to `3. Iteration`; if `5. Maintenance`, note starting a new Iteration cycle (`active_cycle` and `target_release`).
    - Read `scrum/velocity.md` for the rolling 3-sprint average velocity.
    - Check `scrum/retros/` for the most recent `sprint-*-retro.md` and note any agreed process experiments to carry into this sprint.
@@ -30,56 +26,23 @@ Creates the next Sprint Milestone on GitHub, selects `status:ready` issues align
    - Start from the rolling 3-sprint average velocity (or `initial_capacity_points` from `scrum/config.md` if `Completed Sprints: 0`).
    - Ask the developer if they have reduced availability, PTO, or competing commitments during this sprint window, and scale target points proportionally (e.g., 7/10 working days = 70% capacity).
 
-4. **List ready backlog issues**
-   Fetch unmilestoned open issues labeled `status:ready`:
-   ```bash
-   gh issue list --state open --label "status:ready" --search "no:milestone" --limit 100 \
-     --json number,title,labels | jq -r '
-       .[] |
-       ([.labels[].name | select(startswith("priority:"))][0] // "priority:none") as $pri |
-       "\($pri)\t#\(.number)\t\(.title)"
-     ' | sort
-   ```
-   Verify each candidate issue has its GitHub **"Type"** and **"Estimate"** (`<= 8`) fields set and Acceptance Criteria checked; if not, refine it via `scrum-backlog-grooming` before pulling it into the sprint.
+4. **List `Ready` backlog issues from the GitHub Project**
+   Query open items in the GitHub Project where `Status == "Ready"` (or refined `Backlog` items), showing `Priority`, `Estimate`, `Type`, `#number`, and `title`.
+   Verify each candidate issue has a native **Type**, **Priority**, **Estimate** (`<= 8`), and Acceptance Criteria checkboxes; if not, refine it via `scrum-backlog-grooming` before pulling it into the sprint.
 
 5. **Define the Sprint Goal and select issues**
    - Collaborate with the developer to craft a concise, single-sentence **Sprint Goal**.
-   - Select `status:ready` issues (prioritizing carried-over items noted in the previous sprint retro and `priority:P0`/`P1` items aligned with the goal) up to the target capacity using their GitHub **"Estimate"** values.
+   - Select `Ready` issues (prioritizing carried-over items noted in the previous sprint retro and `P0`/`P1` items aligned with the goal) up to the target capacity using their GitHub Project **Estimate** values.
    - If committed points exceed **110%** of target capacity, explicitly warn against over-commitment and confirm before proceeding.
 
-6. **Determine Sprint number and dates**
-   Count existing milestones to get the next Sprint number `N` (or confirm `N` with the user):
-   ```bash
-   gh api 'repos/{owner}/{repo}/milestones?state=all' \
-     --jq '{count: length, titles: [.[].title]}'
-   ```
-   Compute `start_date` (`YYYY-MM-DD`) and `due_on` (`YYYY-MM-DDT23:59:59Z`, `sprint_length_days` after start, or the end of the final Friday for a 2-week Mon–Fri sprint).
+6. **Assign Sprint `Iteration` and `Sprint backlog` status in the GitHub Project**
+   - Verify the target `Sprint N` Iteration ID and dates in the GitHub Project (`Iteration` field ID from `<project>/scrum/config.md`; create/update Iterations via `updateProjectV2Field` if additional sprints are needed).
+   - For each selected issue, use `updateProjectV2ItemFieldValue` on the GitHub Project to:
+     - Set **Iteration** to `Sprint N`
+     - Set **Status** to `Sprint backlog` (or keep `In progress` if carried over and within `wip_limit`).
 
-7. **Create the GitHub Milestone and assign issues**
-   ```bash
-   gh api -X POST repos/{owner}/{repo}/milestones \
-     -f title="Sprint N" \
-     -f due_on="YYYY-MM-DDT23:59:59Z" \
-     -f description="Goal: <one-sentence Sprint Goal>
-Start: YYYY-MM-DD
-Capacity: <target> pts"
-   ```
-   Assign each selected issue to `"Sprint N"`:
-   ```bash
-   gh issue edit <issue-number> --milestone "Sprint N"
-   ```
-   If carried-over issues still carry `status:in-progress` from before, keep or confirm their status against `wip_limit`.
+7. **Initialize the sprint check-in log**
+   Create `scrum/checkins/sprint-NNN.md` (3-digit zero-padded, e.g., `sprint-001.md`) using [checkin-log-template.md](./resources/checkin-log-template.md), filling in Sprint title, Iteration dates, Sprint Goal, capacity vs. committed points, and active retro experiment.
 
-8. **Initialize the sprint check-in log**
-   Create `scrum/checkins/sprint-NNN.md` (3-digit zero-padded, e.g., `sprint-001.md`) using [checkin-log-template.md](./resources/checkin-log-template.md), filling in Sprint title, Milestone number, dates, Sprint Goal, capacity vs. committed points, and active retro experiment.
-
-9. **Verify sprint state**
-   Confirm all selected issues appear in the Milestone and sum their GitHub **"Estimate"** values against the sprint capacity:
-   ```bash
-   gh issue list --state open --milestone "Sprint N" --limit 100 \
-     --json number,title | jq '{
-       count: length,
-       issues: [.[] | {number, title}]
-     }'
-   ```
-   Remind the user to commit `scrum/checkins/sprint-NNN.md` with `scrum: plan Sprint N`.
+8. **Verify sprint state**
+   Re-query the GitHub Project for all items in `Iteration == "Sprint N"`, confirm item count and total committed `Estimate` points, and remind the user to commit `scrum/checkins/sprint-NNN.md` with `scrum: plan Sprint N`.

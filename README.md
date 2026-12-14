@@ -4,10 +4,10 @@ A lightweight, GitHub-native workspace supporting both the **6-stage Classic Agi
 
 ## Architecture
 
-- **GitHub Issues + Milestones + Labels + Releases** (single source of truth for backlog, user stories, spikes, bugs, incidents, sprints, and releases)
-  - `.github/ISSUE_TEMPLATE/` — Structured forms for User Stories, Bugs, Chores/Spikes, Stage 4 Release Checklists, and Stage 5 Production Incidents (plus blank issues for Inbox capture)
+- **GitHub Issues + GitHub Project + Release Milestones + Releases** (single source of truth for Epics, sub-issues, user stories, spikes, bugs, incidents, sprints, and releases)
+  - `.github/ISSUE_TEMPLATE/` — Structured forms for User Stories, Bugs, Chores/Spikes, Stage 4 Release Checklists, and Stage 5 Production Incidents (using native Issue Types)
   - `.github/PULL_REQUEST_TEMPLATE.md` — PR checklist aligned with the Definition of Done
-  - `scripts/gh-scrum-setup.sh` — Idempotent label bootstrapper (`status:*`, `priority:*` — 9 labels; issue types and story points tracked in GitHub's built-in "Type" and "Estimate" fields)
+  - GitHub Project fields (IDs configured per project in `<project>/scrum/config.md`): `Status` (`Backlog → Sprint backlog → Ready → In progress → In review → Done`), `Priority` (`P0–P3`), `Estimate` (`1, 2, 3, 5, 8`), `Iteration` (2-week sprints); Release targets tracked via GitHub Milestones (`vX.Y.Z`)
 - **`lifecycle/` (per target project)** (macro stage tracker & just-in-time non-backlog deliverables stored in `<project>/lifecycle/`, not inside `agile-manager`)
   - `<project>/lifecycle/status.md` — Active lifecycle stage, target release, stage-gate exit checklists, and transition log (*initialized just-in-time from `.agents/skills/agile-lifecycle/resources/status-template.md`*)
   - `lifecycle/adrs/` — Lightweight Architecture Decision Records (`0000-adr-template.md` template in `agile-manager`; project ADRs in `<project>/lifecycle/adrs/`)
@@ -38,11 +38,7 @@ A lightweight, GitHub-native workspace supporting both the **6-stage Classic Agi
    # Or, for an existing remote:
    # git remote add origin <repo-url> && git push -u origin main
    ```
-3. Provision all 9 Solo Scrum labels on GitHub:
-   ```bash
-   ./scripts/gh-scrum-setup.sh
-   # Preview without making changes: ./scripts/gh-scrum-setup.sh --dry-run
-   ```
+3. Link the repository to your GitHub Project, configure `Status`, `Priority`, `Estimate`, and `Iteration` fields, record the Project/field IDs in `<project>/scrum/config.md`, and verify `Epic`, `Story`, `Task`, `Bug`, and `Feature` Issue Types are enabled (skipping `gh-scrum-setup.sh` when using Project-first fields).
 
 ## Running the 6 Agile Lifecycle Stages
 

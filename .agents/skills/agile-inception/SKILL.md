@@ -19,25 +19,21 @@ Establishes just enough architecture, technical decisions, tooling readiness, an
 
 2. **Checkpoint 1 — Session Kickoff & Artifact Preview (STOP & wait)**
    Present a short overview before asking technical questions or editing anything:
-   - **Local files in scope:** `<project>/lifecycle/inception.md` (created from [inception-template.md](./resources/inception-template.md) if absent), approved ADRs in `<project>/lifecycle/adrs/`, optional sync of `<project>/lifecycle/concept/definition-of-done.md` into `scrum/config.md`, and `<project>/lifecycle/status.md` (updated only at gate close)
-   - **GitHub updates in scope:** Issue tracker configuration & label check (`./scripts/gh-scrum-setup.sh`), approved setup chores, and initial `status:backlog` MVP issues seeded from `lifecycle/concept/initial-backlog.md` (and any unresolved `lifecycle/concept/feasibility-spikes.md` items)
-   - **Out of scope today:** Sprint Milestones, sprint planning, `lifecycle/releases/`, `lifecycle/maintenance.md`, or `lifecycle/retirement.md`
+   - **Local files in scope:** `<project>/lifecycle/inception.md` (created from [inception-template.md](./resources/inception-template.md) if absent), approved ADRs in `<project>/lifecycle/adrs/`, optional sync of `<project>/lifecycle/concept/definition-of-done.md` and GitHub Project field IDs into `<project>/scrum/config.md`, and `<project>/lifecycle/status.md` (updated only at gate close)
+   - **GitHub updates in scope:** Issue tracker & GitHub Project setup check, Release Milestone creation (e.g., `vX.Y.Z`), approved setup chores, and initial `Backlog` MVP issues (with optional parent Epics) seeded from `lifecycle/concept/initial-backlog.md` (and any unresolved `lifecycle/concept/feasibility-spikes.md` items)
+   - **Out of scope today:** Sprint Iterations, sprint planning, `lifecycle/releases/`, `lifecycle/maintenance.md`, or `lifecycle/retirement.md`
    Ask the developer to confirm the scope **STOP here and wait for their reply — do not write files yet. do not ask questions for creating the inception.md and ADR documents yet, that will be done in Checkpoint 2**
 
 3. **Checkpoint 2 — Draft `lifecycle/inception.md` & approved ADRs (STOP & wait)**
    - Using [inception-template.md](./resources/inception-template.md) (if creating for the first time), write/update **only** `lifecycle/inception.md` from the developer's answers.
    - For developer-approved technical decisions, create numbered ADRs (`lifecycle/adrs/0001-<slug>.md`, incrementing `NNNN`) from `lifecycle/adrs/0000-adr-template.md` and index them in `lifecycle/inception.md`.
-   - If `lifecycle/concept/definition-of-done.md` exists, compare it with `scrum/config.md` and propose any confirmed DoD updates.
-   - Review repo, CI, and Scrum label readiness (`./scripts/gh-scrum-setup.sh --dry-run`), and propose an initial list of setup chores and `status:backlog` MVP GitHub Issues (incorporating `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items).
+   - If `lifecycle/concept/definition-of-done.md` exists, compare it with `<project>/scrum/config.md` (initializing from `agile-manager/scrum/config.md` if needed) and propose any confirmed DoD updates.
+   - Review repo, CI, and GitHub Project readiness, and propose an initial list of setup chores and `Backlog` MVP GitHub Issues (incorporating `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items).
    **STOP and wait for confirmation** before creating GitHub Issues or advancing `<project>/lifecycle/status.md`.
 
 4. **Checkpoint 3 — Configure issue tracker & seed approved MVP GitHub Issues (only if confirmed)**
-   Run `./scripts/gh-scrum-setup.sh` if labels are not yet provisioned, then create only the specific setup chores and initial MVP backlog items the developer approved (setting GitHub Issue Type `Task` for chores and `Story` for stories):
-   ```bash
-   gh issue create --title "[Chore]: <setup task>" \
-     --label "priority:P1,status:backlog"
-   ```
-   Recommend running `scrum-backlog-grooming` in a follow-up turn so at least 1–2 sprints of top-priority issues are refined to `status:ready` (Estimate `<= 8` in GitHub Issues). **STOP and wait for confirmation** before updating `<project>/lifecycle/status.md`.
+   Create only the specific setup chores and initial MVP backlog items the developer approved (setting native GitHub Issue Types `Epic` / `Story` / `Task`, adding items to the project's GitHub Project with `Status = Backlog` and `Priority = P1..P3`, and linking child issues to Epics via `addSubIssue` if used). Record the GitHub Project & field IDs in `<project>/scrum/config.md`.
+   Recommend running `scrum-backlog-grooming` in a follow-up turn so at least 1–2 sprints of top-priority issues are refined to GitHub Project `Status = Ready` (`Estimate <= 8`). **STOP and wait for confirmation** before updating `<project>/lifecycle/status.md`.
 
 5. **Checkpoint 4 — Stage 2 Gate & Handoff (only if confirmed)**
    - Audit Stage 2 exit criteria in `<project>/lifecycle/status.md` with the developer.
