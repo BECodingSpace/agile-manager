@@ -61,15 +61,15 @@ Always read the target project's `<project>/scrum/config.md` (falling back to [s
    - **Interview before writing:** Gather inputs in chat first (and clarify any uncertainty) before modifying `lifecycle/*.md`, `lifecycle/concept/*.md`, `scrum/*.md`, or GitHub Issues.
    - **One checkpoint / artifact per turn:** Never chain discovery Q&A, multiple deliverable creations, GitHub Issue creation, and stage-gate transitions (`<project>/lifecycle/status.md`) in a single autonomous pass. In **Stage 1: Concept**, draft and review scoped artifacts strictly one document at a time.
 2. **Project-First Field Hygiene:**
-   - Track `Status` (`Backlog` → `Sprint backlog` → `Ready` → `In progress` → `In review` → `Done`), `Priority` (`P0`–`P3`), `Estimate` (`1, 2, 3, 5, 8`), and `Iteration` (`Sprint N`) directly in the project's GitHub Project (configured in `<project>/scrum/config.md`) rather than duplicating `status:*` or `priority:*` repository labels.
+   - Track `Status` (`Not in milestone` → `Backlog` → `Sprint backlog` → `In progress` → `In review` → `Done`), `Priority` (`P0`–`P3`), `Estimate` (`1, 2, 3, 5, 8`), and `Iteration` (`Sprint N`) directly in the project's GitHub Project (configured in `<project>/scrum/config.md`) rather than duplicating `status:*` or `priority:*` repository labels.
 3. **WIP Limit Enforcement:**
    - Before moving an item to GitHub Project `Status = In progress`, check currently open items in the active `Iteration` with `Status = In progress`.
    - If the count is already at or above `wip_limit` (default `2`), stop, warn the developer, and require either finishing/pausing an existing `In progress` item or explicit developer confirmation to override.
 4. **Mid-Sprint Scope Protection:**
-   - Default newly discovered ideas, bugs, or nice-to-haves during an active sprint to a GitHub Issue added to the GitHub Project with `Status = Backlog` and no `Iteration` assigned.
+   - Default newly discovered ideas, bugs, or nice-to-haves during an active sprint to a GitHub Issue added to the GitHub Project with no `Iteration` assigned and `Status = Backlog` (if targeted for the current Release Milestone) or `Status = Not in milestone` (if outside/deferred from the current Release Milestone).
    - Only assign a new issue to the active Sprint `Iteration` (and `Sprint backlog`) if the developer explicitly treats it as an urgent swap and removes an unstarted issue of equal or greater Estimate from the active `Iteration`.
 5. **Definition of Ready (DoR) Gate:**
-   - Never move an issue to `Ready` or pull it into an active Sprint `Iteration` unless it has clear testable Acceptance Criteria, a native Issue Type (`Epic`, `Feature`, `Story`, `Task`, `Bug`), a GitHub Project `Priority`, and an `Estimate` value of `8` or less (`1`, `2`, `3`, `5`, or `8`). Anything larger must be split first.
+   - Never move an issue to `Sprint backlog` or pull it into an active Sprint `Iteration` unless it has clear testable Acceptance Criteria, a native Issue Type (`Epic`, `Feature`, `Story`, `Task`, `Bug`), a GitHub Project `Priority`, and an `Estimate` value of `8` or less (`1`, `2`, `3`, `5`, or `8`). Anything larger must be split first.
 6. **Definition of Done (DoD) Gate:**
    - Never close a sprint issue (`gh issue close`) until its Acceptance Criteria checkboxes and the active `scrum/config.md` DoD checks are verified.
    - When closing an issue, set GitHub Project `Status = Done`.

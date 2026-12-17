@@ -11,7 +11,7 @@ Story points measure **relative effort + uncertainty + testing complexity** for 
 | `3` | Medium | ~1 focused day | Multiple components/files, unit/integration checks needed |
 | `5` | Large | 2–3 days | Significant feature or refactor, several edge cases to verify |
 | `8` | Very Large | 3–5 days (max sprintable) | High complexity; **split if possible** before pulling into a sprint |
-| `> 8` | Too Big | Over half a sprint | **Must be split** into smaller stories before entering `status:ready` |
+| `> 8` | Too Big | Over half a sprint | **Must be split** into smaller stories before entering `Sprint backlog` (Sprint Planning) |
 
 ## Spike Rules (Issue Type `Task`, `[Spike]:` prefix)
 

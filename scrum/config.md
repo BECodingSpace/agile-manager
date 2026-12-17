@@ -1,6 +1,6 @@
-# Solo Scrum Configuration & Working Agreements (Default Template)
+# Scrum Configuration & Working Agreements (Default Template)
 
-This file defines default Solo Scrum parameters, the standard GitHub Project field schema, Release Milestone conventions, Definition of Ready (DoR), and core Definition of Done (DoD). Project-specific GitHub Project IDs, field/option IDs, target repositories, and synced DoD criteria live in `<project>/scrum/config.md`. Solo Scrum governs **Stage 3: Iteration** within the 6-stage Agile Development Lifecycle tracked per project in `<project>/lifecycle/status.md` (template: [status-template.md](../.agents/skills/agile-lifecycle/resources/status-template.md)).
+This file defines default Solo Scrum parameters, the standard GitHub Project field schema, Release Milestone conventions, Definition of Ready (DoR), and core Definition of Done (DoD). Project-specific GitHub Project IDs, field/option IDs, target repositories, and synced DoD criteria live in `<project>/scrum/config.md`. Scrum governs **Stage 3: Iteration** within the 6-stage Agile Development Lifecycle tracked per project in `<project>/lifecycle/status.md` (template: [status-template.md](../.agents/skills/agile-lifecycle/resources/status-template.md)).
 
 ## Sprint & Capacity Parameters
 
@@ -20,9 +20,9 @@ A linked **GitHub Project** + native **Issue Types** are the single source of tr
 
 | Field | Type | Standard Values / Options | Meaning |
 | :--- | :--- | :--- | :--- |
-| **Status** | Single select | `Backlog` | Product backlog item not yet pulled into a sprint |
-| | | `Sprint backlog` | Committed to the active sprint and awaiting start |
-| | | `Ready` | Refined, estimated (`<= 8` pts), and ready to work on |
+| **Status** | Single select | `Not in milestone` | Deferred or future-release item not targeted for the current Release Milestone |
+| | | `Backlog` | Current Release Milestone item not yet pulled into a sprint (unrefined or DoR-refined) |
+| | | `Sprint backlog` | DoR-verified, estimated (`<= 8` pts) item committed to the active sprint and awaiting start |
 | | | `In progress` | Actively being worked on (counted against `wip_limit`) |
 | | | `In review` | Implementation complete; awaiting PR merge or DoD check |
 | | | `Done` | Verified against Definition of Done and closed |
@@ -40,7 +40,7 @@ A linked **GitHub Project** + native **Issue Types** are the single source of tr
 
 ## Definition of Ready (DoR)
 
-An issue may only move to GitHub Project Status `Ready` and enter a Sprint Iteration when all of the following hold:
+An issue may only move to GitHub Project Status `Sprint backlog` and enter a Sprint Iteration when all of the following hold:
 
 - [ ] Clear goal or user value is described in the issue body
 - [ ] Concrete, testable Acceptance Criteria checkboxes are written

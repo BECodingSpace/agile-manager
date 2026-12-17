@@ -7,7 +7,7 @@ A lightweight, GitHub-native workspace supporting both the **6-stage Classic Agi
 - **GitHub Issues + GitHub Project + Release Milestones + Releases** (single source of truth for Epics, sub-issues, user stories, spikes, bugs, incidents, sprints, and releases)
   - `.github/ISSUE_TEMPLATE/` — Structured forms for User Stories, Bugs, Chores/Spikes, Stage 4 Release Checklists, and Stage 5 Production Incidents (using native Issue Types)
   - `.github/PULL_REQUEST_TEMPLATE.md` — PR checklist aligned with the Definition of Done
-  - GitHub Project fields (IDs configured per project in `<project>/scrum/config.md`): `Status` (`Backlog → Sprint backlog → Ready → In progress → In review → Done`), `Priority` (`P0–P3`), `Estimate` (`1, 2, 3, 5, 8`), `Iteration` (2-week sprints); Release targets tracked via GitHub Milestones (`vX.Y.Z`)
+  - GitHub Project fields (IDs configured per project in `<project>/scrum/config.md`): `Status` (`Not in milestone → Backlog → Sprint backlog → In progress → In review → Done`), `Priority` (`P0–P3`), `Estimate` (`1, 2, 3, 5, 8`), `Iteration` (2-week sprints); Release targets tracked via GitHub Milestones (`vX.Y.Z`)
 - **`lifecycle/` (per target project)** (macro stage tracker & just-in-time non-backlog deliverables stored in `<project>/lifecycle/`, not inside `agile-manager`)
   - `<project>/lifecycle/status.md` — Active lifecycle stage, target release, stage-gate exit checklists, and transition log (*initialized just-in-time from `.agents/skills/agile-lifecycle/resources/status-template.md`*)
   - `lifecycle/adrs/` — Lightweight Architecture Decision Records (`0000-adr-template.md` template in `agile-manager`; project ADRs in `<project>/lifecycle/adrs/`)

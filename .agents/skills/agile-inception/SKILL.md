@@ -32,8 +32,8 @@ Establishes just enough architecture, technical decisions, tooling readiness, an
    **STOP and wait for confirmation** before creating GitHub Issues or advancing `<project>/lifecycle/status.md`.
 
 4. **Checkpoint 3 — Configure issue tracker & seed approved MVP GitHub Issues (only if confirmed)**
-   Create only the specific setup chores and initial MVP backlog items the developer approved (setting native GitHub Issue Types `Epic` / `Story` / `Task`, adding items to the project's GitHub Project with `Status = Backlog` and `Priority = P1..P3`, and linking child issues to Epics via `addSubIssue` if used). Record the GitHub Project & field IDs in `<project>/scrum/config.md`.
-   Recommend running `scrum-backlog-grooming` in a follow-up turn so at least 1–2 sprints of top-priority issues are refined to GitHub Project `Status = Ready` (`Estimate <= 8`). **STOP and wait for confirmation** before updating `<project>/lifecycle/status.md`.
+   Create only the specific setup chores and initial MVP backlog items the developer approved (setting native GitHub Issue Types `Epic` / `Story` / `Task`, adding items to the project's GitHub Project with `Status = Backlog` (and the initial Release Milestone) and `Priority = P1..P3` for MVP/current-milestone items, or `Status = Not in milestone` for post-MVP/future-release items, and linking child issues to Epics via `addSubIssue` if used). Record the GitHub Project & field IDs in `<project>/scrum/config.md`.
+   Recommend running `scrum-backlog-grooming` in a follow-up turn so at least 1–2 sprints of top-priority issues are refined in `Backlog` to meet Definition of Ready (`Estimate <= 8`, `Priority`, native `Type`, and Acceptance Criteria). **STOP and wait for confirmation** before updating `<project>/lifecycle/status.md`.
 
 5. **Checkpoint 4 — Stage 2 Gate & Handoff (only if confirmed)**
    - Audit Stage 2 exit criteria in `<project>/lifecycle/status.md` with the developer.

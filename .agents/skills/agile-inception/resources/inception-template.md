@@ -38,7 +38,7 @@ Record significant technical trade-offs using [0000-adr-template.md](./adrs/0000
 
 ## Initial Release Roadmap (`v0.1.0` MVP)
 
-> **Note:** Granular user stories, tasks, and estimates live exclusively in **GitHub Issues** (`status:backlog` / `status:ready`), never duplicated here.
+> **Note:** Granular user stories, tasks, and estimates live exclusively in **GitHub Issues** (GitHub Project `Backlog` / `Not in milestone` / `Sprint backlog`), never duplicated here.
 
 - **MVP Target (`v0.1.0`):** <!-- Single-sentence description of the smallest shippable slice -->
 - **High-Level Capabilities:**
@@ -49,6 +49,6 @@ Record significant technical trade-offs using [0000-adr-template.md](./adrs/0000
 ## Initial Backlog Seeding Checklist
 
 - [ ] Stage 1 `lifecycle/concept/definition-of-done.md` (if present) synced into [scrum/config.md](../scrum/config.md)
-- [ ] Core MVP items (seeded from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items) created as GitHub Issues (`status:backlog`)
-- [ ] At least 1–2 sprints worth of top-priority issues refined to `status:ready` (Estimate `<= 8` in GitHub Issues) via `scrum-backlog-grooming`
+- [ ] Core MVP items (seeded from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items) created as GitHub Issues (GitHub Project `Status = Backlog` for MVP items, `Not in milestone` for deferred post-MVP items)
+- [ ] At least 1–2 sprints worth of top-priority issues refined in `Backlog` to meet Definition of Ready (Estimate `<= 8`, Priority, native Type, and Acceptance Criteria) via `scrum-backlog-grooming`
 - [ ] Ready to initialize **Sprint 1** via `scrum-sprint-planning`

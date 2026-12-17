@@ -67,9 +67,9 @@ fi
 # Format: "name|color|description"
 LABELS=(
   # Status (mutually exclusive)
-  "status:inbox|EDEDED|Raw unrefined idea awaiting triage"
-  "status:backlog|D4C5F9|Triaged backlog item not yet meeting Definition of Ready"
-  "status:ready|0E8A16|Refined, estimated (<= 8 pts), and ready for Sprint Planning"
+  "status:not-in-milestone|EDEDED|Deferred or future-release item not targeted for the current milestone"
+  "status:backlog|D4C5F9|Current-milestone backlog item not yet pulled into a sprint"
+  "status:sprint-backlog|0E8A16|DoR-verified item committed to the active sprint and awaiting start"
   "status:in-progress|1D76DB|Actively being worked on (subject to WIP limit)"
   "status:in-review|FBCA04|Implementation complete; awaiting PR merge or DoD verification"
 

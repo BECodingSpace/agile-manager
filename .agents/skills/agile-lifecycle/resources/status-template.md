@@ -31,7 +31,7 @@ Stage deliverables (`lifecycle/concept/*`, `lifecycle/inception.md`, `lifecycle/
 - [ ] System overview, tech stack, and initial `v0.1.0` roadmap documented in `lifecycle/inception.md`
 - [ ] Key technical choices captured as ADRs under `lifecycle/adrs/`
 - [ ] Local dev environment, CI/verification checks, issue tracker labels (`./scripts/gh-scrum-setup.sh`), and `scrum/config.md` DoD (synced from `lifecycle/concept/definition-of-done.md` if present) ready
-- [ ] MVP backlog seeded on GitHub Issues (imported from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items if present) with enough `status:ready` (`<= 8` pts) stories for Sprint 1
+- [ ] MVP backlog seeded on GitHub Issues (imported from `lifecycle/concept/initial-backlog.md` and any open `feasibility-spikes.md` items if present) with enough DoR-refined `Backlog` (`<= 8` pts) stories for Sprint 1
 
 ### Stage 3: Iteration (Solo Scrum)
 - [ ] Planned sprint(s) for `target_release` completed cleanly via `scrum-sprint-review-retro`

@@ -23,8 +23,8 @@ Completes the active sprint cleanly: verifies Done work, routes unfinished issue
    - **Already closed:** Confirm its Acceptance Criteria checkboxes and DoD are complete and GitHub Project `Status == "Done"`.
    - **Open & actually complete:** Verify each Acceptance Criterion and the active `scrum/config.md` DoD checklist, set GitHub Project `Status = Done`, and close cleanly (`gh issue close <N> --comment "Completed in Sprint N (DoD verified)."`).
    - **Open & incomplete:** Never grant partial story points. Decide with the developer per issue:
-     - **Carry over to next sprint:** Clear the closing `Iteration` (or reassign to `Sprint N+1` once planned), set GitHub Project `Status = Ready` or `Sprint backlog`, and note what remains in a comment + `scrum/retros/sprint-NNN-retro.md`.
-     - **Return to backlog:** Clear GitHub Project `Iteration` (`clearProjectV2ItemFieldValue`), reset GitHub Project `Status = Backlog`, and comment `"Deferred from Sprint N. Remaining work: <details>."`.
+     - **Carry over to next sprint:** Clear the closing `Iteration` (or reassign to `Sprint N+1` once planned), keep/set GitHub Project `Status = Sprint backlog` (if immediately queued for `Sprint N+1`) or `Backlog` (if awaiting next Sprint Planning), and note what remains in a comment + `scrum/retros/sprint-NNN-retro.md`.
+     - **Return to backlog / defer:** Clear GitHub Project `Iteration` (`clearProjectV2ItemFieldValue`), reset GitHub Project `Status = Backlog` (if still in the current Release Milestone) or `Status = Not in milestone` (if dropped from the current Release Milestone; also update or clear the Release Milestone), and comment `"Deferred from Sprint N. Remaining work: <details>."`.
 
 3. **Calculate velocity and update `scrum/velocity.md`**
    - **Committed Pts:** Sum GitHub Project **Estimate** values across all issues committed to `Sprint N` (note any mid-sprint swaps in the Notes column).
